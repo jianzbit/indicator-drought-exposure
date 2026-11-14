@@ -1,0 +1,22 @@
+{
+  "config_sha256": "f988e8d1894526c859ebe1d4718f360d5207a8885e34a1b3cf3fc0f8bf27e7f1",
+  "input_sha256": {
+    "sgp_buildings_bbox.parquet": "e589b4dd6204028b3cd9c2439820f7af7e4c6527c8fe6baa24a3c15226777cc6",
+    "sgp_boundary.geojson": "d347c753ec38568609f9414da6b85ec46d2a776d1a3c99b9634822735a335c38",
+    "drought_sgp_window.tif": "a5953d592735cc9cee2d07c24631a297b35ba67a9863d9932e79b6019d000142",
+    "overture_collections.parquet": "9c8547707a30b1a733ba8dceea6f001c1ddfc66696960807d3d6af532c52c428"
+  },
+  "code_sha256": {
+    "acquire_inputs.py": "dbfac5885f681d345b06677731028fbd34b0e9bfe9b81f8c84385dc1ffd52bc7",
+    "exposure.py": "7f8abf5dd2cef6283ae93b24133ed0fff3d234dc36357476ab944929f1b71eaf",
+    "run_pilot.py": "654f5e02877182d0eaa7567ee7b6cc3764647f61fdce72eb701c72e1c77c1cae"
+  },
+  "packages": {
+    "numpy": "2.5.4",
+    "pyarrow": "26.0.1",
+    "rasterio": "1.5.2",
+    "shapely": "2.2.0"
+  },
+  "building_inventory": "Reused local pinned extract; full logical-record digest checked.",
+  "hazard": "Lossless publisher window; full global file not downloaded or checksummed."
+}

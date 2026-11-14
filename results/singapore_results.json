@@ -1,0 +1,247 @@
+{
+  "scope": "Singapore selected 2016 land boundary; engineering pilot",
+  "repository": "jianzbit/indicator-drought-exposure",
+  "prospective_indicator_id": "pi-d91c5cc631ef8d14b2b41bd99104c748e5227a41e14395c6d79e89b7666c3186",
+  "overture_release": "2026-10-21.0",
+  "study_boundary": {
+    "provider": "geoBoundaries gbOpen",
+    "boundary_id": "SGP-ADM0-21272760",
+    "source": "Urban Redevelopment Authority, derived from ADM3",
+    "year_represented": "2016",
+    "commit": "9469f09",
+    "licence": "ODbL 1.0",
+    "scope_limitation": "Selected historical land boundary; later reclamation and omitted outlying areas limit a present-day all-country interpretation."
+  },
+  "evidence_status": "model_derived_exploratory",
+  "review_required": true,
+  "scientific_validation": "not_established",
+  "future_climate_exposed_buildings": null,
+  "primary_exposed_buildings": null,
+  "primary_withheld_reason": "Future scenario, source encoding and meaningful exposure cutoff require review.",
+  "threshold_status": "Exploratory source-value sensitivity only. 1, 2, 3 were initial engineering cutoffs; 2.75 and 2.8 were added after inspecting the pilot range to exercise spatial differences. None is an adopted impact threshold.",
+  "baseline_point_on_surface": {
+    "mapped_buildings": 232804,
+    "classified_buildings": 232804,
+    "unknown_buildings": 0,
+    "unknown_reasons": {},
+    "coverage_percent": 100.0,
+    "source_value_quantiles_classified": {
+      "min": 2.735041379928589,
+      "p25": 2.7615303993225098,
+      "median": 2.778198480606079,
+      "p75": 2.7984938621520996,
+      "max": 2.8990318775177
+    },
+    "diagnostic_thresholds": [
+      {
+        "source_value_at_least": 1.0,
+        "building_count": 232804,
+        "percent_classified": 100.0,
+        "mapped_share_lower_percent": 100.0,
+        "mapped_share_upper_percent": 100.0
+      },
+      {
+        "source_value_at_least": 2.0,
+        "building_count": 232804,
+        "percent_classified": 100.0,
+        "mapped_share_lower_percent": 100.0,
+        "mapped_share_upper_percent": 100.0
+      },
+      {
+        "source_value_at_least": 2.75,
+        "building_count": 211329,
+        "percent_classified": 90.7755021391385,
+        "mapped_share_lower_percent": 90.7755021391385,
+        "mapped_share_upper_percent": 90.7755021391385
+      },
+      {
+        "source_value_at_least": 2.8,
+        "building_count": 54492,
+        "percent_classified": 23.406814315905226,
+        "mapped_share_lower_percent": 23.406814315905226,
+        "mapped_share_upper_percent": 23.406814315905226
+      },
+      {
+        "source_value_at_least": 3.0,
+        "building_count": 0,
+        "percent_classified": 0.0,
+        "mapped_share_lower_percent": 0.0,
+        "mapped_share_upper_percent": 0.0
+      }
+    ]
+  },
+  "sensitivity": {
+    "centroid_same_inventory": {
+      "mapped_buildings": 232804,
+      "classified_buildings": 232804,
+      "unknown_buildings": 0,
+      "unknown_reasons": {},
+      "coverage_percent": 100.0,
+      "source_value_quantiles_classified": {
+        "min": 2.735041379928589,
+        "p25": 2.7615303993225098,
+        "median": 2.778198480606079,
+        "p75": 2.7984938621520996,
+        "max": 2.8990318775177
+      },
+      "diagnostic_thresholds": [
+        {
+          "source_value_at_least": 1.0,
+          "building_count": 232804,
+          "percent_classified": 100.0,
+          "mapped_share_lower_percent": 100.0,
+          "mapped_share_upper_percent": 100.0
+        },
+        {
+          "source_value_at_least": 2.0,
+          "building_count": 232804,
+          "percent_classified": 100.0,
+          "mapped_share_lower_percent": 100.0,
+          "mapped_share_upper_percent": 100.0
+        },
+        {
+          "source_value_at_least": 2.75,
+          "building_count": 211330,
+          "percent_classified": 90.7759316850226,
+          "mapped_share_lower_percent": 90.7759316850226,
+          "mapped_share_upper_percent": 90.7759316850226
+        },
+        {
+          "source_value_at_least": 2.8,
+          "building_count": 54490,
+          "percent_classified": 23.405955224137042,
+          "mapped_share_lower_percent": 23.405955224137042,
+          "mapped_share_upper_percent": 23.405955224137042
+        },
+        {
+          "source_value_at_least": 3.0,
+          "building_count": 0,
+          "percent_classified": 0.0,
+          "mapped_share_lower_percent": 0.0,
+          "mapped_share_upper_percent": 0.0
+        }
+      ]
+    },
+    "centroid_source_value_or_unknown_status_changed": 364,
+    "centroid_changes_boundary_membership": 1,
+    "centroid_boundary_frame": {
+      "mapped_buildings": 232805,
+      "classified_buildings": 232805,
+      "unknown_buildings": 0,
+      "unknown_reasons": {},
+      "coverage_percent": 100.0,
+      "source_value_quantiles_classified": {
+        "min": 2.735041379928589,
+        "p25": 2.7615303993225098,
+        "median": 2.778198480606079,
+        "p75": 2.7984938621520996,
+        "max": 2.8990318775177
+      },
+      "diagnostic_thresholds": [
+        {
+          "source_value_at_least": 1.0,
+          "building_count": 232805,
+          "percent_classified": 100.0,
+          "mapped_share_lower_percent": 100.0,
+          "mapped_share_upper_percent": 100.0
+        },
+        {
+          "source_value_at_least": 2.0,
+          "building_count": 232805,
+          "percent_classified": 100.0,
+          "mapped_share_lower_percent": 100.0,
+          "mapped_share_upper_percent": 100.0
+        },
+        {
+          "source_value_at_least": 2.75,
+          "building_count": 211330,
+          "percent_classified": 90.7755417624192,
+          "mapped_share_lower_percent": 90.7755417624192,
+          "mapped_share_upper_percent": 90.7755417624192
+        },
+        {
+          "source_value_at_least": 2.8,
+          "building_count": 54490,
+          "percent_classified": 23.405854685251605,
+          "mapped_share_lower_percent": 23.405854685251605,
+          "mapped_share_upper_percent": 23.405854685251605
+        },
+        {
+          "source_value_at_least": 3.0,
+          "building_count": 0,
+          "percent_classified": 0.0,
+          "mapped_share_lower_percent": 0.0,
+          "mapped_share_upper_percent": 0.0
+        }
+      ]
+    },
+    "positive_area_footprint_same_inventory": [
+      {
+        "source_value_at_least": 1.0,
+        "known_hits": 232804,
+        "unknown_without_known_hit": 0,
+        "mapped_share_lower_percent": 100.0,
+        "mapped_share_upper_percent": 100.0
+      },
+      {
+        "source_value_at_least": 2.0,
+        "known_hits": 232804,
+        "unknown_without_known_hit": 0,
+        "mapped_share_lower_percent": 100.0,
+        "mapped_share_upper_percent": 100.0
+      },
+      {
+        "source_value_at_least": 2.75,
+        "known_hits": 211397,
+        "unknown_without_known_hit": 0,
+        "mapped_share_lower_percent": 90.80471125925672,
+        "mapped_share_upper_percent": 90.80471125925672
+      },
+      {
+        "source_value_at_least": 2.8,
+        "known_hits": 54671,
+        "unknown_without_known_hit": 0,
+        "mapped_share_lower_percent": 23.483703029157574,
+        "mapped_share_upper_percent": 23.483703029157574
+      },
+      {
+        "source_value_at_least": 3.0,
+        "known_hits": 0,
+        "unknown_without_known_hit": 0,
+        "mapped_share_lower_percent": 0.0,
+        "mapped_share_upper_percent": 0.0
+      }
+    ]
+  },
+  "accounting": {
+    "source_bbox_rows": 284995,
+    "distinct_valid_ids": 284995,
+    "identical_repeated_rows": 0,
+    "logical_extract_sha256": "60b0e235b657cf7e117d88351297ae5bab55013ffea14bf079bfa87559086023",
+    "outside_selected_boundary": 52191,
+    "lineage_missing_records": 0,
+    "sampled_delivered_grid_cells": 1000
+  },
+  "checks": {
+    "all_samples_match_independent_path": true,
+    "sample_comparisons": 232804,
+    "inventory_reconciled": true
+  },
+  "hazard": {
+    "url": "https://datacatalogfiles.worldbank.org/ddh-published/0067121/DR0096162/global-drought-spei-1.5-return-period-100-years.tif",
+    "catalogue": "https://datacatalog.worldbank.org/search/dataset/0067121/global-drought-hazard-based-on-spei",
+    "http_identity": {
+      "etag": "\"0x8DECD3C4091AB0F\"",
+      "bytes": 1046015803
+    },
+    "source_period": "1902-01/2018-12",
+    "spei_accumulation_months": 6,
+    "spei_threshold_from_filename": -1.5,
+    "return_period_years": 100,
+    "native_support_degrees_approx": 0.5,
+    "delivered_grid_degrees_approx": 0.008333333,
+    "unit_status": "catalogue describes modelled months; TIFF units absent; exact encoding unresolved",
+    "licence_catalogue": "CC BY 4.0",
+    "expected_clip_sha256": "a5953d592735cc9cee2d07c24631a297b35ba67a9863d9932e79b6019d000142"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "url": "https://datacatalogfiles.worldbank.org/ddh-published/0067121/DR0096162/global-drought-spei-1.5-return-period-100-years.tif",
+  "http_identity": {
+    "etag": "\"0x8DECD3C4091AB0F\"",
+    "bytes": 1046015803
+  },
+  "retrieved_at": "2026-11-14T23:31:08.709325+00:00",
+  "full_source_sha256": null,
+  "full_source_sha256_reason": "Only a range-read window was acquired.",
+  "width": 43200,
+  "height": 21600,
+  "crs": "EPSG:4326",
+  "transform": [
+    0.008333333,
+    0.0,
+    -180.0,
+    0.0,
+    -0.008333333,
+    90.0,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "nodata": -3.3999999521443642e+38,
+  "units": [
+    null
+  ],
+  "descriptions": [
+    null
+  ],
+  "tags": {
+    "AREA_OR_POINT": "Area"
+  },
+  "band_tags": {
+    "STATISTICS_MAXIMUM": "4.3766798973083",
+    "STATISTICS_MEAN": "nan",
+    "STATISTICS_MINIMUM": "0.30553013086319",
+    "STATISTICS_STDDEV": "nan"
+  },
+  "window_col_row_width_height": [
+    34030,
+    10621,
+    63,
+    39
+  ],
+  "clip_sha256": "a5953d592735cc9cee2d07c24631a297b35ba67a9863d9932e79b6019d000142",
+  "resampling": "none",
+  "clip_pixels_equal_source_window": true,
+  "clip_mask_equals_source_window": true
+}
