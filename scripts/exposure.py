@@ -113,6 +113,36 @@ def summarize(values, reasons, thresholds):
     }
 
 
+def valid_month_samples(values, reasons):
+    """Keep source masks and mark impossible month-count observations unknown."""
+    values, reasons = np.array(values, dtype=float, copy=True), np.array(reasons, dtype=object, copy=True)
+    invalid = (reasons == "valid") & (~np.isfinite(values) | (values < 0))
+    reasons[invalid] = "invalid_modelled_month_count"
+    values[invalid] = np.nan
+    return values, reasons
+
+
+def month_exposure(values, reasons, minimum_months):
+    """Apply an explicit month-count screen, retaining impossible values as unknown."""
+    if not np.isfinite(minimum_months) or minimum_months <= 0:
+        raise ValueError("The month-count exposure cutoff must be positive and finite")
+    values, reasons = valid_month_samples(values, reasons)
+    summary = summarize(values, reasons, [minimum_months])
+    threshold = summary["diagnostic_thresholds"][0]
+    return {
+        "minimum_modelled_months": float(minimum_months), "operator": ">=",
+        "rule_status": "analyst_selected_for_private_research_review",
+        "exposed_buildings": threshold["building_count"],
+        "percent_classified": threshold["percent_classified"],
+        "mapped_share_lower_percent": threshold["mapped_share_lower_percent"],
+        "mapped_share_upper_percent": threshold["mapped_share_upper_percent"],
+        "mapped_buildings": summary["mapped_buildings"],
+        "classified_buildings": summary["classified_buildings"],
+        "unknown_buildings": summary["unknown_buildings"],
+        "unknown_reasons": summary["unknown_reasons"],
+    }
+
+
 def footprint_sensitivity(dataset, geometries, thresholds):
     """Count positive-area pixel overlaps; boundary-only contact is excluded."""
     if dataset.crs != rasterio.crs.CRS.from_epsg(4326):
@@ -129,7 +159,7 @@ def footprint_sensitivity(dataset, geometries, thresholds):
                  "unknown_without_known_hit": len(geometries)} for t in thresholds]
     window = Window(c0, r0, c1 - c0, r1 - r0)
     data = dataset.read(1, window=window, masked=True)
-    valid = ~np.ma.getmaskarray(data) & np.isfinite(data.data)
+    valid = ~np.ma.getmaskarray(data) & np.isfinite(data.data) & (data.data >= 0)
 
     def overlaps(mask):
         parts = [shape(g) for g, v in shapes(mask.astype("uint8"),

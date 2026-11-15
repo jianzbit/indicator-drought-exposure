@@ -1,0 +1,27 @@
+{
+  "audited_at": "2026-11-15T01:08:39.852781+00:00",
+  "raw_snapshot_sha256": {
+    "hdx_package.json": "6ab90c7b9d41733d08ad34b348d4899d679175c7359aaf95ee5a781b413c000f",
+    "worldbank_catalogue.html": "2a9f007cddc2ebf5b01d7134ff12338af7744669416b550d8014c0673626caa4"
+  },
+  "interpretation_sha256": "11dc900827c4e9bc6916e6dd9f823b24613d69f27366c3be474e86a259450c3f",
+  "source_evidence_status": "original_publisher_resource_metadata_supported",
+  "worldbank_filename_matches_original_resource": true,
+  "binary_metadata_comparison": {
+    "byte_range_inclusive": [
+      173042,
+      173520
+    ],
+    "both_ranges_identical": true,
+    "range_sha256": [
+      "6043ec5516d8188eafd5c6bb17d3d54c76609cfc0fe3dd1a5d35978105ce6ea8",
+      "6043ec5516d8188eafd5c6bb17d3d54c76609cfc0fe3dd1a5d35978105ce6ea8"
+    ],
+    "scope": "GDAL metadata, NoData and adjoining GeoTIFF fields only; not a full-file or full-pixel equality check"
+  },
+  "tiff_band_unit_metadata": null,
+  "unresolved": [
+    "No building-impact calibration or universal month-count cutoff is supplied.",
+    "Consecutive/annual month-count semantics and the upstream model implementation are not independently reconstructed."
+  ]
+}

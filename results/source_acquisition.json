@@ -4,7 +4,7 @@
     "etag": "\"0x8DECD3C4091AB0F\"",
     "bytes": 1046015803
   },
-  "retrieved_at": "2026-11-14T23:31:08.709325+00:00",
+  "retrieved_at": "2026-11-15T01:02:51.585759+00:00",
   "full_source_sha256": null,
   "full_source_sha256_reason": "Only a range-read window was acquired.",
   "width": 43200,
@@ -27,6 +27,12 @@
   ],
   "descriptions": [
     null
+  ],
+  "scales": [
+    1.0
+  ],
+  "offsets": [
+    0.0
   ],
   "tags": {
     "AREA_OR_POINT": "Area"

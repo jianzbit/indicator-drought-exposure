@@ -1,4 +1,4 @@
-"""Run the frozen Singapore engineering pilot; primary exposure remains pending."""
+"""Count mapped buildings under an explicit RP100 modelled-month screen."""
 from __future__ import annotations
 
 import argparse
@@ -6,6 +6,7 @@ from collections import Counter
 import importlib.metadata
 import json
 from pathlib import Path
+import sys
 
 import numpy as np
 import pyarrow as pa
@@ -14,14 +15,23 @@ import rasterio
 import shapely
 from shapely.geometry import shape
 
-from exposure import (ROOT, deduplicate, digest, footprint_sensitivity,
-                      sample_points, save_json, summarize)
+from exposure import (ROOT, deduplicate, digest, footprint_sensitivity, month_exposure,
+                      sample_points, save_json, summarize, valid_month_samples)
 
 
 def run(config_path):
     config = json.loads(Path(config_path).read_text())
     raw = ROOT / "data/raw"
     source = json.loads((ROOT / "results/source_acquisition.json").read_text())
+    interpretation_path = ROOT / "sources/source_interpretation.json"
+    if digest(interpretation_path) != config["source_interpretation_sha256"]:
+        raise ValueError("Reviewed source interpretation changed")
+    interpretation = json.loads(interpretation_path.read_text())
+    minimum_months = config["primary_exposure"]["minimum_modelled_months"]
+    if minimum_months != interpretation["binary_screening_rule"]["minimum_modelled_months"]:
+        raise ValueError("Exposure cutoff differs from the source interpretation record")
+    if source.get("scales") != [1.0] or source.get("offsets") != [0.0]:
+        raise ValueError("Unexpected TIFF scaling; revise the numeric decoding first")
     if digest(raw / "drought_sgp_window.tif") != source["clip_sha256"]:
         raise ValueError("Acquired hazard clip changed")
     for name, item in config["static_inputs"].items():
@@ -45,19 +55,24 @@ def run(config_path):
     thresholds = config["diagnostic_thresholds"]
     with rasterio.open(raw / "drought_sgp_window.tif") as dataset:
         values, reasons, rows, cols = sample_points(dataset, points)
+        values, reasons = valid_month_samples(values, reasons)
+        primary = month_exposure(values, reasons, minimum_months)
         baseline = summarize(values, reasons, thresholds)
         cv, cr, _, _ = sample_points(dataset, shapely.centroid(selected))
+        cv, cr = valid_month_samples(cv, cr)
         centroid = summarize(cv, cr, thresholds)
+        centroid_primary = month_exposure(cv, cr, minimum_months)
         footprint = footprint_sensitivity(dataset, selected, thresholds)
         # Independent GDAL point-sampling path checks every retained building.
-        reference = np.ma.asarray(list(dataset.sample(shapely.get_coordinates(points), masked=True)))[:, 0]
+        reference = np.ma.vstack(list(dataset.sample(shapely.get_coordinates(points), masked=True)))[:, 0]
         reference_values = np.asarray(reference.data, dtype=float)
-        reference_values[np.ma.getmaskarray(reference) | ~np.isfinite(reference_values)] = np.nan
+        reference_values[np.ma.getmaskarray(reference) | ~np.isfinite(reference_values) | (reference_values < 0)] = np.nan
         if not np.array_equal(values, reference_values, equal_nan=True):
             raise AssertionError("Point samples disagree with the independent code path")
         centroids_all = shapely.centroid(geometries)
         centroid_inside = shapely.covers(boundary, centroids_all)
         av, ar, _, _ = sample_points(dataset, centroids_all[centroid_inside])
+        av, ar = valid_month_samples(av, ar)
         centroid_frame = summarize(av, ar, thresholds)
         window_origin = source["window_col_row_width_height"]
         grid_rows = np.where(rows >= 0, rows + window_origin[1], -1)
@@ -65,6 +80,9 @@ def run(config_path):
     if baseline["classified_buildings"] + baseline["unknown_buildings"] != frame.num_rows:
         raise AssertionError("Coverage does not reconcile")
     assignments = pa.table({"id": frame["id"], "source_value": values,
+                             "modelled_drought_months": values,
+                             "primary_exposed": pa.array([bool(v >= minimum_months) if r == "valid" and np.isfinite(v) and v >= 0 else None
+                                                           for v, r in zip(values, reasons)], type=pa.bool_()),
                              "classification_status": reasons,
                              "source_raster_row": grid_rows, "source_raster_col": grid_cols,
                              "sources": frame["sources"]})
@@ -72,20 +90,25 @@ def run(config_path):
     pq.write_table(assignments, ROOT / "data/derived/sgp_assignments.parquet", compression="zstd")
     cell_counts = Counter(zip(grid_rows.tolist(), grid_cols.tolist()))
     result = {
-        "scope": "Singapore selected 2016 land boundary; engineering pilot",
+        "scope": "Singapore selected 2016 land boundary; conditional RP100 hazard co-location research screen",
         "repository": config["repository"],
         "prospective_indicator_id": config["prospective_indicator_id"],
         "overture_release": config["overture_release"],
         "study_boundary": config["study_boundary"],
         "evidence_status": "model_derived_exploratory",
         "review_required": True, "scientific_validation": "not_established",
-        "future_climate_exposed_buildings": None,
-        "primary_exposed_buildings": None,
-        "primary_withheld_reason": "Future scenario, source encoding and meaningful exposure cutoff require review.",
+        "temporal_claim": "Current mapped Overture inventory overlaid with a historically based 100-year-return-period hazard surface; no SSP/RCP horizon is required or claimed.",
+        "primary_exposed_buildings": primary["exposed_buildings"],
+        "primary_exposure": primary,
+        "source_interpretation": interpretation,
+        "source_evidence_status": "original_publisher_resource_metadata_supported",
+        "application_scale_status": "Exploratory small-country overlay outside the publisher's recommended global screening scale; local/regional application is discouraged by the publisher.",
+        "building_damage_or_service_disruption_estimate": None,
         "threshold_status": config["threshold_status"],
         "baseline_point_on_surface": baseline,
         "sensitivity": {
             "centroid_same_inventory": centroid,
+            "centroid_primary_same_inventory": centroid_primary,
             "centroid_source_value_or_unknown_status_changed": int((~np.isclose(values, cv, rtol=0, atol=0, equal_nan=True)).sum()),
             "centroid_changes_boundary_membership": int((inside != centroid_inside).sum()),
             "centroid_boundary_frame": centroid_frame,
@@ -101,9 +124,11 @@ def run(config_path):
     save_json(ROOT / "results/singapore_results.json", result)
     save_json(ROOT / "results/run_provenance.json", {
         "config_sha256": digest(config_path),
+        "python_version": sys.version,
+        "source_interpretation_sha256": digest(interpretation_path),
         "input_sha256": {p.name: digest(p) for p in raw.iterdir() if p.is_file()},
         "code_sha256": {p.name: digest(p) for p in sorted((ROOT / "scripts").glob("*.py"))},
-        "packages": {name: importlib.metadata.version(name) for name in ["numpy", "pyarrow", "rasterio", "shapely"]},
+        "packages": {name: importlib.metadata.version(name) for name in ["numpy", "pyarrow", "rasterio", "shapely", "matplotlib"]},
         "building_inventory": "Reused local pinned extract; full logical-record digest checked.",
         "hazard": "Lossless publisher window; full global file not downloaded or checksummed.",
     })

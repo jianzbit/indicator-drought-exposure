@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "publisher": "Institute for International Law of Peace and Armed Conflict (IFHV)",
+  "authors": [
+    "Daniel Weller",
+    "Holger Mann"
+  ],
+  "dataset_citation_year": 2022,
+  "hdx_api": "https://data.humdata.org/api/3/action/package_show?id=global-drought-hazard",
+  "hdx_page": "https://data.humdata.org/dataset/global-drought-hazard",
+  "hdx_dataset_id": "30b85665-4c3d-4dc3-b543-3a567a3dea37",
+  "hdx_resource_id": "6744572e-d5d1-4033-9d64-c87dc565586a",
+  "resource_url": "https://data.humdata.org/dataset/30b85665-4c3d-4dc3-b543-3a567a3dea37/resource/6744572e-d5d1-4033-9d64-c87dc565586a/download/global-drought-spei-1.5-return-period-100-years.tif",
+  "filename": "global-drought-spei-1.5-return-period-100-years.tif",
+  "reviewed_semantic_fields_sha256": "4a8e166ebb2a87b6c7da363814f03df27f88a1348f433e926ade780d66d92649",
+  "worldbank_catalogue": "https://datacatalog.worldbank.org/search/dataset/0067121/global-drought-hazard-based-on-spei",
+  "quantity": "Publisher-described modelled number of months with six-month SPEI at or below -1.5, at a 100-year return period",
+  "unit": "modelled_months",
+  "spei_accumulation_months": 6,
+  "upstream_spei_comparison": "<=",
+  "upstream_spei_threshold": -1.5,
+  "return_period_years": 100,
+  "source_period": "1902-01/2018-12",
+  "resource_as_of": "2019-09-30",
+  "planned_updates": false,
+  "native_support_degrees_approx": 0.5,
+  "published_grid_degrees_approx": 0.008333333,
+  "publisher_resampling": "bilinear",
+  "encoding_basis": "Use unscaled TIFF values in the publisher-declared month unit; no additional transform is documented. This is metadata-supported interpretation, not independent reconstruction of the upstream model.",
+  "evidence_fields": [
+    "result.resources[id=6744572e-d5d1-4033-9d64-c87dc565586a].description",
+    "result.methodology_other",
+    "result.caveats"
+  ],
+  "publisher_defined_building_impact_threshold": null,
+  "binary_screening_rule": {
+    "operator": ">=",
+    "minimum_modelled_months": 1.0,
+    "status": "analyst_selected_for_private_research_review",
+    "rationale": "Screen mapped buildings where the RP100 return-level surface reaches at least one modelled month of source-defined severe-or-worse drought. One month is an explicit minimum monthly-count criterion; it is not a source-calibrated building-damage threshold."
+  },
+  "interpretation_limits": [
+    "The source month count is not the raw SPEI index, a probability, or a country risk score.",
+    "The metadata does not establish consecutive months, the number of months over the next century, or a dated future climate scenario; none is assumed.",
+    "A fractional value is a continuous model/resampling output, not an observed fractional drought month.",
+    "The original publisher discourages local or regional applications and limits intended use to global screening; this small-country exercise is an exploratory overlay outside that recommended application scale.",
+    "Spatial co-location cannot establish building damage, water-service disruption or physical-stock completeness."
+  ]
+}

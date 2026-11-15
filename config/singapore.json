@@ -24,13 +24,11 @@
   "diagnostic_thresholds": [
     1,
     2,
-    2.75,
-    2.8,
-    3
+    3,
+    6,
+    12
   ],
-  "threshold_status": "Exploratory source-value sensitivity only. 1, 2, 3 were initial engineering cutoffs; 2.75 and 2.8 were added after inspecting the pilot range to exercise spatial differences. None is an adopted impact threshold.",
-  "future_scenario": null,
-  "primary_exposed_buildings": null,
+  "threshold_status": "Primary: at least one publisher-described modelled severe-drought month at RP100. Month-count cutoffs are analyst-defined screening choices awaiting review, not calibrated building-impact thresholds. Sensitivity: 2, 3, 6 and 12 months.",
   "static_inputs": {
     "sgp_boundary.geojson": {
       "url": "https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/9469f09/releaseData/gbOpen/SGP/ADM0/geoBoundaries-SGP-ADM0.geojson",
@@ -54,8 +52,21 @@
     "return_period_years": 100,
     "native_support_degrees_approx": 0.5,
     "delivered_grid_degrees_approx": 0.008333333,
-    "unit_status": "catalogue describes modelled months; TIFF units absent; exact encoding unresolved",
+    "unit_status": "Original IFHV HDX resource description supports modelled month counts; TIFF band units empty; no extra numeric transform documented or applied.",
     "licence_catalogue": "CC BY 4.0",
-    "expected_clip_sha256": "a5953d592735cc9cee2d07c24631a297b35ba67a9863d9932e79b6019d000142"
-  }
+    "expected_clip_sha256": "a5953d592735cc9cee2d07c24631a297b35ba67a9863d9932e79b6019d000142",
+    "source_as_of": "2019-09-30",
+    "source_authors": [
+      "Weller, Daniel",
+      "Mann, Holger"
+    ],
+    "upstream_resource_id": "6744572e-d5d1-4033-9d64-c87dc565586a"
+  },
+  "primary_exposure": {
+    "operator": ">=",
+    "minimum_modelled_months": 1.0,
+    "unit": "modelled_months",
+    "status": "analyst_selected_for_private_research_review"
+  },
+  "source_interpretation_sha256": "11dc900827c4e9bc6916e6dd9f823b24613d69f27366c3be474e86a259450c3f"
 }

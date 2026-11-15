@@ -1,5 +1,5 @@
 {
-  "scope": "Singapore selected 2016 land boundary; engineering pilot",
+  "scope": "Singapore selected 2016 land boundary; conditional RP100 hazard co-location research screen",
   "repository": "jianzbit/indicator-drought-exposure",
   "prospective_indicator_id": "pi-d91c5cc631ef8d14b2b41bd99104c748e5227a41e14395c6d79e89b7666c3186",
   "overture_release": "2026-10-21.0",
@@ -15,10 +15,74 @@
   "evidence_status": "model_derived_exploratory",
   "review_required": true,
   "scientific_validation": "not_established",
-  "future_climate_exposed_buildings": null,
-  "primary_exposed_buildings": null,
-  "primary_withheld_reason": "Future scenario, source encoding and meaningful exposure cutoff require review.",
-  "threshold_status": "Exploratory source-value sensitivity only. 1, 2, 3 were initial engineering cutoffs; 2.75 and 2.8 were added after inspecting the pilot range to exercise spatial differences. None is an adopted impact threshold.",
+  "temporal_claim": "Current mapped Overture inventory overlaid with a historically based 100-year-return-period hazard surface; no SSP/RCP horizon is required or claimed.",
+  "primary_exposed_buildings": 232804,
+  "primary_exposure": {
+    "minimum_modelled_months": 1.0,
+    "operator": ">=",
+    "rule_status": "analyst_selected_for_private_research_review",
+    "exposed_buildings": 232804,
+    "percent_classified": 100.0,
+    "mapped_share_lower_percent": 100.0,
+    "mapped_share_upper_percent": 100.0,
+    "mapped_buildings": 232804,
+    "classified_buildings": 232804,
+    "unknown_buildings": 0,
+    "unknown_reasons": {}
+  },
+  "source_interpretation": {
+    "schema_version": 1,
+    "publisher": "Institute for International Law of Peace and Armed Conflict (IFHV)",
+    "authors": [
+      "Daniel Weller",
+      "Holger Mann"
+    ],
+    "dataset_citation_year": 2022,
+    "hdx_api": "https://data.humdata.org/api/3/action/package_show?id=global-drought-hazard",
+    "hdx_page": "https://data.humdata.org/dataset/global-drought-hazard",
+    "hdx_dataset_id": "30b85665-4c3d-4dc3-b543-3a567a3dea37",
+    "hdx_resource_id": "6744572e-d5d1-4033-9d64-c87dc565586a",
+    "resource_url": "https://data.humdata.org/dataset/30b85665-4c3d-4dc3-b543-3a567a3dea37/resource/6744572e-d5d1-4033-9d64-c87dc565586a/download/global-drought-spei-1.5-return-period-100-years.tif",
+    "filename": "global-drought-spei-1.5-return-period-100-years.tif",
+    "reviewed_semantic_fields_sha256": "4a8e166ebb2a87b6c7da363814f03df27f88a1348f433e926ade780d66d92649",
+    "worldbank_catalogue": "https://datacatalog.worldbank.org/search/dataset/0067121/global-drought-hazard-based-on-spei",
+    "quantity": "Publisher-described modelled number of months with six-month SPEI at or below -1.5, at a 100-year return period",
+    "unit": "modelled_months",
+    "spei_accumulation_months": 6,
+    "upstream_spei_comparison": "<=",
+    "upstream_spei_threshold": -1.5,
+    "return_period_years": 100,
+    "source_period": "1902-01/2018-12",
+    "resource_as_of": "2019-09-30",
+    "planned_updates": false,
+    "native_support_degrees_approx": 0.5,
+    "published_grid_degrees_approx": 0.008333333,
+    "publisher_resampling": "bilinear",
+    "encoding_basis": "Use unscaled TIFF values in the publisher-declared month unit; no additional transform is documented. This is metadata-supported interpretation, not independent reconstruction of the upstream model.",
+    "evidence_fields": [
+      "result.resources[id=6744572e-d5d1-4033-9d64-c87dc565586a].description",
+      "result.methodology_other",
+      "result.caveats"
+    ],
+    "publisher_defined_building_impact_threshold": null,
+    "binary_screening_rule": {
+      "operator": ">=",
+      "minimum_modelled_months": 1.0,
+      "status": "analyst_selected_for_private_research_review",
+      "rationale": "Screen mapped buildings where the RP100 return-level surface reaches at least one modelled month of source-defined severe-or-worse drought. One month is an explicit minimum monthly-count criterion; it is not a source-calibrated building-damage threshold."
+    },
+    "interpretation_limits": [
+      "The source month count is not the raw SPEI index, a probability, or a country risk score.",
+      "The metadata does not establish consecutive months, the number of months over the next century, or a dated future climate scenario; none is assumed.",
+      "A fractional value is a continuous model/resampling output, not an observed fractional drought month.",
+      "The original publisher discourages local or regional applications and limits intended use to global screening; this small-country exercise is an exploratory overlay outside that recommended application scale.",
+      "Spatial co-location cannot establish building damage, water-service disruption or physical-stock completeness."
+    ]
+  },
+  "source_evidence_status": "original_publisher_resource_metadata_supported",
+  "application_scale_status": "Exploratory small-country overlay outside the publisher's recommended global screening scale; local/regional application is discouraged by the publisher.",
+  "building_damage_or_service_disruption_estimate": null,
+  "threshold_status": "Primary: at least one publisher-described modelled severe-drought month at RP100. Month-count cutoffs are analyst-defined screening choices awaiting review, not calibrated building-impact thresholds. Sensitivity: 2, 3, 6 and 12 months.",
   "baseline_point_on_surface": {
     "mapped_buildings": 232804,
     "classified_buildings": 232804,
@@ -48,21 +112,21 @@
         "mapped_share_upper_percent": 100.0
       },
       {
-        "source_value_at_least": 2.75,
-        "building_count": 211329,
-        "percent_classified": 90.7755021391385,
-        "mapped_share_lower_percent": 90.7755021391385,
-        "mapped_share_upper_percent": 90.7755021391385
-      },
-      {
-        "source_value_at_least": 2.8,
-        "building_count": 54492,
-        "percent_classified": 23.406814315905226,
-        "mapped_share_lower_percent": 23.406814315905226,
-        "mapped_share_upper_percent": 23.406814315905226
-      },
-      {
         "source_value_at_least": 3.0,
+        "building_count": 0,
+        "percent_classified": 0.0,
+        "mapped_share_lower_percent": 0.0,
+        "mapped_share_upper_percent": 0.0
+      },
+      {
+        "source_value_at_least": 6.0,
+        "building_count": 0,
+        "percent_classified": 0.0,
+        "mapped_share_lower_percent": 0.0,
+        "mapped_share_upper_percent": 0.0
+      },
+      {
+        "source_value_at_least": 12.0,
         "building_count": 0,
         "percent_classified": 0.0,
         "mapped_share_lower_percent": 0.0,
@@ -100,27 +164,40 @@
           "mapped_share_upper_percent": 100.0
         },
         {
-          "source_value_at_least": 2.75,
-          "building_count": 211330,
-          "percent_classified": 90.7759316850226,
-          "mapped_share_lower_percent": 90.7759316850226,
-          "mapped_share_upper_percent": 90.7759316850226
-        },
-        {
-          "source_value_at_least": 2.8,
-          "building_count": 54490,
-          "percent_classified": 23.405955224137042,
-          "mapped_share_lower_percent": 23.405955224137042,
-          "mapped_share_upper_percent": 23.405955224137042
-        },
-        {
           "source_value_at_least": 3.0,
+          "building_count": 0,
+          "percent_classified": 0.0,
+          "mapped_share_lower_percent": 0.0,
+          "mapped_share_upper_percent": 0.0
+        },
+        {
+          "source_value_at_least": 6.0,
+          "building_count": 0,
+          "percent_classified": 0.0,
+          "mapped_share_lower_percent": 0.0,
+          "mapped_share_upper_percent": 0.0
+        },
+        {
+          "source_value_at_least": 12.0,
           "building_count": 0,
           "percent_classified": 0.0,
           "mapped_share_lower_percent": 0.0,
           "mapped_share_upper_percent": 0.0
         }
       ]
+    },
+    "centroid_primary_same_inventory": {
+      "minimum_modelled_months": 1.0,
+      "operator": ">=",
+      "rule_status": "analyst_selected_for_private_research_review",
+      "exposed_buildings": 232804,
+      "percent_classified": 100.0,
+      "mapped_share_lower_percent": 100.0,
+      "mapped_share_upper_percent": 100.0,
+      "mapped_buildings": 232804,
+      "classified_buildings": 232804,
+      "unknown_buildings": 0,
+      "unknown_reasons": {}
     },
     "centroid_source_value_or_unknown_status_changed": 364,
     "centroid_changes_boundary_membership": 1,
@@ -153,21 +230,21 @@
           "mapped_share_upper_percent": 100.0
         },
         {
-          "source_value_at_least": 2.75,
-          "building_count": 211330,
-          "percent_classified": 90.7755417624192,
-          "mapped_share_lower_percent": 90.7755417624192,
-          "mapped_share_upper_percent": 90.7755417624192
-        },
-        {
-          "source_value_at_least": 2.8,
-          "building_count": 54490,
-          "percent_classified": 23.405854685251605,
-          "mapped_share_lower_percent": 23.405854685251605,
-          "mapped_share_upper_percent": 23.405854685251605
-        },
-        {
           "source_value_at_least": 3.0,
+          "building_count": 0,
+          "percent_classified": 0.0,
+          "mapped_share_lower_percent": 0.0,
+          "mapped_share_upper_percent": 0.0
+        },
+        {
+          "source_value_at_least": 6.0,
+          "building_count": 0,
+          "percent_classified": 0.0,
+          "mapped_share_lower_percent": 0.0,
+          "mapped_share_upper_percent": 0.0
+        },
+        {
+          "source_value_at_least": 12.0,
           "building_count": 0,
           "percent_classified": 0.0,
           "mapped_share_lower_percent": 0.0,
@@ -191,21 +268,21 @@
         "mapped_share_upper_percent": 100.0
       },
       {
-        "source_value_at_least": 2.75,
-        "known_hits": 211397,
-        "unknown_without_known_hit": 0,
-        "mapped_share_lower_percent": 90.80471125925672,
-        "mapped_share_upper_percent": 90.80471125925672
-      },
-      {
-        "source_value_at_least": 2.8,
-        "known_hits": 54671,
-        "unknown_without_known_hit": 0,
-        "mapped_share_lower_percent": 23.483703029157574,
-        "mapped_share_upper_percent": 23.483703029157574
-      },
-      {
         "source_value_at_least": 3.0,
+        "known_hits": 0,
+        "unknown_without_known_hit": 0,
+        "mapped_share_lower_percent": 0.0,
+        "mapped_share_upper_percent": 0.0
+      },
+      {
+        "source_value_at_least": 6.0,
+        "known_hits": 0,
+        "unknown_without_known_hit": 0,
+        "mapped_share_lower_percent": 0.0,
+        "mapped_share_upper_percent": 0.0
+      },
+      {
+        "source_value_at_least": 12.0,
         "known_hits": 0,
         "unknown_without_known_hit": 0,
         "mapped_share_lower_percent": 0.0,
@@ -240,8 +317,14 @@
     "return_period_years": 100,
     "native_support_degrees_approx": 0.5,
     "delivered_grid_degrees_approx": 0.008333333,
-    "unit_status": "catalogue describes modelled months; TIFF units absent; exact encoding unresolved",
+    "unit_status": "Original IFHV HDX resource description supports modelled month counts; TIFF band units empty; no extra numeric transform documented or applied.",
     "licence_catalogue": "CC BY 4.0",
-    "expected_clip_sha256": "a5953d592735cc9cee2d07c24631a297b35ba67a9863d9932e79b6019d000142"
+    "expected_clip_sha256": "a5953d592735cc9cee2d07c24631a297b35ba67a9863d9932e79b6019d000142",
+    "source_as_of": "2019-09-30",
+    "source_authors": [
+      "Weller, Daniel",
+      "Mann, Holger"
+    ],
+    "upstream_resource_id": "6744572e-d5d1-4033-9d64-c87dc565586a"
   }
 }

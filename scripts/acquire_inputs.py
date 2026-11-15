@@ -86,6 +86,7 @@ def acquire(config_path, reuse_local=None):
                     "width": src.width, "height": src.height, "crs": src.crs.to_string(),
                     "transform": list(src.transform), "nodata": src.nodata,
                     "units": src.units, "descriptions": src.descriptions,
+                    "scales": src.scales, "offsets": src.offsets,
                     "tags": src.tags(), "band_tags": src.tags(1),
                     "window_col_row_width_height": [c0, r0, c1 - c0, r1 - r0],
                     "clip_sha256": digest(clip), "resampling": "none",

@@ -67,6 +67,15 @@ def test_duplicate_identity_and_conflicts():
         deduplicate(pa.table({"id": [None], "geometry": [b"a"]}))
 
 
+def test_negative_month_count_cell_remains_unknown_for_footprints(raster):
+    data = raster.read(1)
+    data[0, 0] = -1
+    raster.write(data, 1)
+    result = footprint_sensitivity(raster, np.array([shapely.box(0, 1, 1, 2)]), [1])[0]
+    assert result["known_hits"] == 0
+    assert result["unknown_without_known_hit"] == 1
+
+
 def test_point_on_surface_respects_concave_polygon():
     polygon = shapely.Polygon([(0,0), (3,0), (3,3), (2,3), (2,1), (1,1), (1,3), (0,3)])
     assert not shapely.covers(polygon, shapely.centroid(polygon))

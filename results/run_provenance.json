@@ -1,5 +1,7 @@
 {
-  "config_sha256": "f988e8d1894526c859ebe1d4718f360d5207a8885e34a1b3cf3fc0f8bf27e7f1",
+  "config_sha256": "be03f58c5f388657aa1f7501dd9bda5796564307368ddb66056029d7b1ef444a",
+  "python_version": "3.12.13 (main, Aug  7 2026, 02:15:23) [Clang 22.1.3 ]",
+  "source_interpretation_sha256": "11dc900827c4e9bc6916e6dd9f823b24613d69f27366c3be474e86a259450c3f",
   "input_sha256": {
     "sgp_buildings_bbox.parquet": "e589b4dd6204028b3cd9c2439820f7af7e4c6527c8fe6baa24a3c15226777cc6",
     "sgp_boundary.geojson": "d347c753ec38568609f9414da6b85ec46d2a776d1a3c99b9634822735a335c38",
@@ -7,15 +9,18 @@
     "overture_collections.parquet": "9c8547707a30b1a733ba8dceea6f001c1ddfc66696960807d3d6af532c52c428"
   },
   "code_sha256": {
-    "acquire_inputs.py": "dbfac5885f681d345b06677731028fbd34b0e9bfe9b81f8c84385dc1ffd52bc7",
-    "exposure.py": "7f8abf5dd2cef6283ae93b24133ed0fff3d234dc36357476ab944929f1b71eaf",
-    "run_pilot.py": "654f5e02877182d0eaa7567ee7b6cc3764647f61fdce72eb701c72e1c77c1cae"
+    "acquire_inputs.py": "561841dd95a1b38818faa1bda7fb10f9e58b293d09782448e475557e578f7fb1",
+    "audit_source.py": "447d854a5dde131af989c7ba9b072b0945b18da9d8bfd17589fd0b2c3994f459",
+    "exposure.py": "0026f4a476e2aa98212c949520f030b7d79392484d4ea6a5dadc642fbf5f690a",
+    "plot_results.py": "41f409dd341ccb215a63bbd0a68bc211105e396c9022c509b8367a5e4d380a1e",
+    "run_pilot.py": "670a68d28371d6afb7ce4de71ada6ca5f558e9e1486e84a9f482c8d75ab9d08c"
   },
   "packages": {
     "numpy": "2.5.4",
     "pyarrow": "26.0.1",
     "rasterio": "1.5.2",
-    "shapely": "2.2.0"
+    "shapely": "2.2.0",
+    "matplotlib": "3.11.2"
   },
   "building_inventory": "Reused local pinned extract; full logical-record digest checked.",
   "hazard": "Lossless publisher window; full global file not downloaded or checksummed."
