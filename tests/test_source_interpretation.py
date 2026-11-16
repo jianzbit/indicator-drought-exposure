@@ -8,7 +8,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from audit_source import FILENAME, RESOURCE_ID, interpret_hdx
-from exposure import indicator_summary, month_threshold_matches
+from exposure import publisher_policy
 
 
 @pytest.fixture
@@ -48,19 +48,6 @@ def test_duplicate_original_resource_rejected(metadata):
         interpret_hdx(metadata)
 
 
-def test_month_screen_includes_cutoff_keeps_zero_and_excludes_impossible_counts():
-    values = np.array([0, .5, 1, 2, -1.5, np.nan, 99])
-    reasons = np.array(["valid"] * 6 + ["outside_raster"])
-    result = month_threshold_matches(values, reasons, 1)
-    assert result["matched_buildings"] == 2
-    assert result["classified_buildings"] == 4
-    assert result["unknown_buildings"] == 3
-    assert result["matched_percent_classified"] == 50
-    assert result["unknown_reasons"]["invalid_modelled_month_count"] == 2
-    assert result["mapped_share_lower_percent"] == pytest.approx(100 * 2 / 7)
-    assert result["mapped_share_upper_percent"] == pytest.approx(100 * 5 / 7)
-
-
 def test_semantic_fingerprint_ignores_access_counts_and_detects_method_edits(metadata):
     initial = interpret_hdx(metadata)["reviewed_semantic_fields_sha256"]
     metadata["result"]["pageviews_last_14_days"] = 999
@@ -69,23 +56,46 @@ def test_semantic_fingerprint_ignores_access_counts_and_detects_method_edits(met
     assert interpret_hdx(metadata)["reviewed_semantic_fields_sha256"] != initial
 
 
-@pytest.mark.parametrize("cutoff", [0, -1.5, np.nan, np.inf])
-def test_signed_spei_or_invalid_month_cutoff_rejected(cutoff):
-    with pytest.raises(ValueError):
-        month_threshold_matches(np.array([]), np.array([]), cutoff)
+
+@pytest.fixture
+def publisher_config():
+    return {"analysis_mode": "publisher_quantity_diagnostic_only", "local_indicator_enabled": False}
 
 
-def test_full_scenario_match_is_not_a_primary_exposure_or_probability():
-    result = indicator_summary(np.array([2.735, 2.778, 2.899]), np.array(["valid"] * 3), 1)
-    assert result["selected_threshold_scenario"]["matched_buildings"] == 3
-    assert result["selected_threshold_scenario"]["matched_percent_classified"] == 100
-    assert result["primary_exposed_buildings"] is None
-    assert result["primary_exposure"] is None
-    assert result["annual_building_impact_probability"] is None
+@pytest.mark.parametrize("key,value", [
+    ("diagnostic_thresholds", [1, 2, 3]),
+    ("selected_threshold_scenario", {"minimum_modelled_months": 1}),
+    ("primary_threshold", None),
+    ("threshold_status", "scenario"),
+    ("primary_exposure", {"cutoff": 1}),
+])
+def test_publisher_mode_rejects_analyst_cutoffs(metadata, publisher_config, key, value):
+    publisher_config[key] = value
+    with pytest.raises(ValueError, match="does not accept analyst"):
+        publisher_policy(publisher_config, interpret_hdx(metadata))
 
 
-def test_stricter_scenario_zero_does_not_claim_zero_primary_risk():
-    result = indicator_summary(np.array([2.735, 2.899]), np.array(["valid", "valid"]), 3)
-    assert result["selected_threshold_scenario"]["matched_buildings"] == 0
-    assert result["primary_exposed_buildings"] is None
-    assert result["annual_building_impact_probability"] is None
+def test_publisher_mode_disables_local_indicator_and_probability(metadata, publisher_config):
+    r = publisher_policy(publisher_config, interpret_hdx(metadata))
+    assert r["publisher_parameters"]["upstream_spei_threshold"] == -1.5
+    assert r["analyst_month_count_cutoff"] is None
+    assert r["primary_exposed_buildings"] is None
+    assert r["primary_exposure"] is None
+    assert r["annual_building_impact_probability"] is None
+    assert r["local_indicator_enabled"] is False
+    assert "selected_threshold_scenario" not in r
+    publisher_config["local_indicator_enabled"] = True
+    with pytest.raises(ValueError, match="local indicator mode is disabled"):
+        publisher_policy(publisher_config, interpret_hdx(metadata))
+
+
+@pytest.mark.parametrize("field,value", [
+    ("unit", "SPEI"), ("spei_accumulation_months", 1),
+    ("upstream_spei_comparison", ">="), ("upstream_spei_threshold", -1),
+    ("return_period_years", 50),
+])
+def test_publisher_mode_rejects_drifted_source_condition(metadata, publisher_config, field, value):
+    source = interpret_hdx(metadata)
+    source[field] = value
+    with pytest.raises(ValueError, match="differs from the selected layer"):
+        publisher_policy(publisher_config, source)

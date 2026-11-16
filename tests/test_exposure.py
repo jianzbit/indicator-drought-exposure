@@ -1,4 +1,4 @@
-"""Adversarial checks for missingness, boundaries, identity and area contact."""
+"""Check continuous source samples, unknown states, identity and geometry."""
 from pathlib import Path
 import sys
 from uuid import UUID
@@ -6,13 +6,12 @@ from uuid import UUID
 import numpy as np
 import pyarrow as pa
 import pytest
-import rasterio
 from rasterio.io import MemoryFile
 from rasterio.transform import from_origin
 import shapely
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from exposure import deduplicate, footprint_sensitivity, sample_points, summarize
+from exposure import deduplicate, sample_points, summarize
 
 
 @pytest.fixture
@@ -29,30 +28,27 @@ def test_zero_nodata_nonfinite_and_outer_edges(raster):
     values, reasons, _, _ = sample_points(raster, pts)
     assert values[:2].tolist() == [0, 2]
     assert reasons.tolist() == ["valid", "valid", "nodata_or_nonfinite", "nodata_or_nonfinite", "nodata_or_nonfinite", "outside_raster", "outside_raster"]
-    s = summarize(values, reasons, [0, 1, 2])
+    s = summarize(values, reasons)
     assert s["classified_buildings"] == 2
-    assert s["diagnostic_thresholds"][0]["building_count"] == 2
-    assert s["diagnostic_thresholds"][2]["percent_classified"] == 50
-    assert s["diagnostic_thresholds"][2]["mapped_share_upper_percent"] == 100 * 6 / 7
+    assert s["unknown_buildings"] == 5
+    assert s["source_value_quantiles_classified"]["median"] == 1
+    assert "diagnostic_thresholds" not in s
 
 
 def test_missing_denominator_stays_null():
-    s = summarize(np.array([np.nan]), np.array(["unknown"]), [1])
-    assert s["diagnostic_thresholds"][0]["percent_classified"] is None
-    assert summarize(np.array([]), np.array([]), [1])["coverage_percent"] is None
+    s = summarize(np.array([np.nan]), np.array(["unknown"]))
+    assert s["source_value_quantiles_classified"] is None
+    assert s["coverage_percent"] == 0
+    assert summarize(np.array([]), np.array([]))["coverage_percent"] is None
 
 
-@pytest.mark.parametrize("thresholds", [[np.nan], [np.inf], [1, 1]])
-def test_invalid_thresholds_rejected(thresholds):
-    with pytest.raises(ValueError):
-        summarize(np.array([]), np.array([]), thresholds)
-
-
-def test_footprint_touch_does_not_count(raster):
-    gs = np.array([shapely.box(0, 1, 1, 2), shapely.box(.9, 1, 1.1, 2), shapely.box(2, 1, 3, 2)])
-    result = footprint_sensitivity(raster, gs, [2])[0]
-    assert result["known_hits"] == 1
-    assert result["unknown_without_known_hit"] == 1
+def test_negative_and_nonfinite_months_are_unknown_but_zero_is_valid():
+    s = summarize(np.array([0, 2.75, -1.5, np.nan, np.inf]), np.array(["valid"] * 5))
+    assert s["classified_buildings"] == 2
+    assert s["unknown_buildings"] == 3
+    assert s["source_value_quantiles_classified"]["min"] == 0
+    assert s["source_value_quantiles_classified"]["max"] == 2.75
+    assert s["unknown_reasons"]["invalid_modelled_month_count"] == 3
 
 
 def test_duplicate_identity_and_conflicts():
@@ -65,15 +61,6 @@ def test_duplicate_identity_and_conflicts():
         deduplicate(pa.table({"id": [key, key], "geometry": [b"a", b"b"]}))
     with pytest.raises(ValueError):
         deduplicate(pa.table({"id": [None], "geometry": [b"a"]}))
-
-
-def test_negative_month_count_cell_remains_unknown_for_footprints(raster):
-    data = raster.read(1)
-    data[0, 0] = -1
-    raster.write(data, 1)
-    result = footprint_sensitivity(raster, np.array([shapely.box(0, 1, 1, 2)]), [1])[0]
-    assert result["known_hits"] == 0
-    assert result["unknown_without_known_hit"] == 1
 
 
 def test_point_on_surface_respects_concave_polygon():

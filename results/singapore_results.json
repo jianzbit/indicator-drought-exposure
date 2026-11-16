@@ -1,5 +1,6 @@
 {
-  "scope": "Singapore selected 2016 land boundary; numerical RP100 month-cutoff scenario diagnostics",
+  "schema_version": 3,
+  "scope": "Archived Singapore sampling frame; publisher-quantity computational diagnostics only, not a local hazard assessment",
   "repository": "jianzbit/indicator-drought-exposure",
   "prospective_indicator_id": "pi-d91c5cc631ef8d14b2b41bd99104c748e5227a41e14395c6d79e89b7666c3186",
   "overture_release": "2026-10-21.0",
@@ -16,24 +17,20 @@
   "review_required": true,
   "scientific_validation": "not_established",
   "temporal_claim": "Current mapped Overture inventory overlaid with a historically based 100-year-return-period hazard surface; no SSP/RCP horizon is required or claimed.",
+  "analysis_mode": "publisher_quantity_diagnostic_only",
+  "publisher_parameters": {
+    "unit": "modelled_months",
+    "spei_accumulation_months": 6,
+    "upstream_spei_comparison": "<=",
+    "upstream_spei_threshold": -1.5,
+    "return_period_years": 100
+  },
+  "analyst_month_count_cutoff": null,
+  "local_indicator_enabled": false,
   "primary_exposed_buildings": null,
   "primary_exposure": null,
-  "primary_indicator_status": "withheld_pending_threshold_and_local_applicability_evidence",
-  "primary_withheld_reason": "The supplied evidence does not establish a primary building-exposure month cutoff or suitability for a Singapore indicator. Numeric scenario counts remain available.",
-  "selected_threshold_scenario": {
-    "minimum_modelled_months": 1.0,
-    "operator": ">=",
-    "rule_status": "sensitivity_scenario_only",
-    "matched_buildings": 232804,
-    "matched_percent_classified": 100.0,
-    "mapped_share_lower_percent": 100.0,
-    "mapped_share_upper_percent": 100.0,
-    "mapped_buildings": 232804,
-    "classified_buildings": 232804,
-    "unknown_buildings": 0,
-    "unknown_reasons": {}
-  },
-  "interpretation_of_100_percent": "Every classified mapped record in the selected historical boundary exceeds the selected numerical scenario cutoff. This is not a building impact probability, damage rate, independent hazard accuracy measure or complete physical-stock claim.",
+  "primary_indicator_status": "not_produced_publisher_discourages_local_or_regional_use",
+  "primary_withheld_reason": "Publisher metadata provides no primary building-exposure month cutoff and discourages local/regional applications. Singapore samples are retained only as a computational diagnostic, not a local hazard assessment.",
   "annual_building_impact_probability": null,
   "source_interpretation": {
     "schema_version": 2,
@@ -83,7 +80,6 @@
   "source_evidence_status": "original_publisher_resource_metadata_supported",
   "application_scale_status": "Exploratory small-country overlay outside the publisher's recommended global screening scale; local/regional application is discouraged by the publisher.",
   "building_damage_or_service_disruption_estimate": null,
-  "threshold_status": "All month-count cutoffs, including 1 month, are unvalidated numerical scenarios. No primary building-exposure cutoff is adopted; monthly data support does not establish one.",
   "baseline_point_on_surface": {
     "mapped_buildings": 232804,
     "classified_buildings": 232804,
@@ -96,44 +92,7 @@
       "median": 2.778198480606079,
       "p75": 2.7984938621520996,
       "max": 2.8990318775177
-    },
-    "diagnostic_thresholds": [
-      {
-        "source_value_at_least": 1.0,
-        "building_count": 232804,
-        "percent_classified": 100.0,
-        "mapped_share_lower_percent": 100.0,
-        "mapped_share_upper_percent": 100.0
-      },
-      {
-        "source_value_at_least": 2.0,
-        "building_count": 232804,
-        "percent_classified": 100.0,
-        "mapped_share_lower_percent": 100.0,
-        "mapped_share_upper_percent": 100.0
-      },
-      {
-        "source_value_at_least": 3.0,
-        "building_count": 0,
-        "percent_classified": 0.0,
-        "mapped_share_lower_percent": 0.0,
-        "mapped_share_upper_percent": 0.0
-      },
-      {
-        "source_value_at_least": 6.0,
-        "building_count": 0,
-        "percent_classified": 0.0,
-        "mapped_share_lower_percent": 0.0,
-        "mapped_share_upper_percent": 0.0
-      },
-      {
-        "source_value_at_least": 12.0,
-        "building_count": 0,
-        "percent_classified": 0.0,
-        "mapped_share_lower_percent": 0.0,
-        "mapped_share_upper_percent": 0.0
-      }
-    ]
+    }
   },
   "sensitivity": {
     "centroid_same_inventory": {
@@ -148,57 +107,7 @@
         "median": 2.778198480606079,
         "p75": 2.7984938621520996,
         "max": 2.8990318775177
-      },
-      "diagnostic_thresholds": [
-        {
-          "source_value_at_least": 1.0,
-          "building_count": 232804,
-          "percent_classified": 100.0,
-          "mapped_share_lower_percent": 100.0,
-          "mapped_share_upper_percent": 100.0
-        },
-        {
-          "source_value_at_least": 2.0,
-          "building_count": 232804,
-          "percent_classified": 100.0,
-          "mapped_share_lower_percent": 100.0,
-          "mapped_share_upper_percent": 100.0
-        },
-        {
-          "source_value_at_least": 3.0,
-          "building_count": 0,
-          "percent_classified": 0.0,
-          "mapped_share_lower_percent": 0.0,
-          "mapped_share_upper_percent": 0.0
-        },
-        {
-          "source_value_at_least": 6.0,
-          "building_count": 0,
-          "percent_classified": 0.0,
-          "mapped_share_lower_percent": 0.0,
-          "mapped_share_upper_percent": 0.0
-        },
-        {
-          "source_value_at_least": 12.0,
-          "building_count": 0,
-          "percent_classified": 0.0,
-          "mapped_share_lower_percent": 0.0,
-          "mapped_share_upper_percent": 0.0
-        }
-      ]
-    },
-    "centroid_selected_scenario_same_inventory": {
-      "minimum_modelled_months": 1.0,
-      "operator": ">=",
-      "rule_status": "sensitivity_scenario_only",
-      "matched_buildings": 232804,
-      "matched_percent_classified": 100.0,
-      "mapped_share_lower_percent": 100.0,
-      "mapped_share_upper_percent": 100.0,
-      "mapped_buildings": 232804,
-      "classified_buildings": 232804,
-      "unknown_buildings": 0,
-      "unknown_reasons": {}
+      }
     },
     "centroid_source_value_or_unknown_status_changed": 364,
     "centroid_changes_boundary_membership": 1,
@@ -214,82 +123,8 @@
         "median": 2.778198480606079,
         "p75": 2.7984938621520996,
         "max": 2.8990318775177
-      },
-      "diagnostic_thresholds": [
-        {
-          "source_value_at_least": 1.0,
-          "building_count": 232805,
-          "percent_classified": 100.0,
-          "mapped_share_lower_percent": 100.0,
-          "mapped_share_upper_percent": 100.0
-        },
-        {
-          "source_value_at_least": 2.0,
-          "building_count": 232805,
-          "percent_classified": 100.0,
-          "mapped_share_lower_percent": 100.0,
-          "mapped_share_upper_percent": 100.0
-        },
-        {
-          "source_value_at_least": 3.0,
-          "building_count": 0,
-          "percent_classified": 0.0,
-          "mapped_share_lower_percent": 0.0,
-          "mapped_share_upper_percent": 0.0
-        },
-        {
-          "source_value_at_least": 6.0,
-          "building_count": 0,
-          "percent_classified": 0.0,
-          "mapped_share_lower_percent": 0.0,
-          "mapped_share_upper_percent": 0.0
-        },
-        {
-          "source_value_at_least": 12.0,
-          "building_count": 0,
-          "percent_classified": 0.0,
-          "mapped_share_lower_percent": 0.0,
-          "mapped_share_upper_percent": 0.0
-        }
-      ]
-    },
-    "positive_area_footprint_same_inventory": [
-      {
-        "source_value_at_least": 1.0,
-        "known_hits": 232804,
-        "unknown_without_known_hit": 0,
-        "mapped_share_lower_percent": 100.0,
-        "mapped_share_upper_percent": 100.0
-      },
-      {
-        "source_value_at_least": 2.0,
-        "known_hits": 232804,
-        "unknown_without_known_hit": 0,
-        "mapped_share_lower_percent": 100.0,
-        "mapped_share_upper_percent": 100.0
-      },
-      {
-        "source_value_at_least": 3.0,
-        "known_hits": 0,
-        "unknown_without_known_hit": 0,
-        "mapped_share_lower_percent": 0.0,
-        "mapped_share_upper_percent": 0.0
-      },
-      {
-        "source_value_at_least": 6.0,
-        "known_hits": 0,
-        "unknown_without_known_hit": 0,
-        "mapped_share_lower_percent": 0.0,
-        "mapped_share_upper_percent": 0.0
-      },
-      {
-        "source_value_at_least": 12.0,
-        "known_hits": 0,
-        "unknown_without_known_hit": 0,
-        "mapped_share_lower_percent": 0.0,
-        "mapped_share_upper_percent": 0.0
       }
-    ]
+    }
   },
   "accounting": {
     "source_bbox_rows": 284995,

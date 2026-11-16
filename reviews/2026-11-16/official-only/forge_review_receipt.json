@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-11-16",
+  "service": "Forge Writing",
+  "work_session_id": "eb8fd477-c507-41ac-81ff-61911c8a4d75",
+  "writing_project_id": "90bb137d-3e82-4fa8-88e3-09c3ca04d8ed",
+  "repository": "jianzbit/indicator-drought-exposure",
+  "branch": "codex/singapore-pilot",
+  "base_commit": "4e59108d26a08e7d227177dd75659adf56e8191a",
+  "request": "Strictly adhere to publisher definitions and application limits",
+  "scope": "Exact wording and consistency with supplied evidence; no independent scientific validation, code execution/review, official endorsement, publication or merge approval.",
+  "assembly": {
+    "review_id": "896c3f7d-7ab1-474c-86d4-49a5ef6b28e0",
+    "status": "approved",
+    "finished_at": "2026-11-16T06:41:05.208Z",
+    "approval": {
+      "id": "9eb2c7c8-5cc3-4ea4-ba78-2ea63cffb4cb",
+      "scope": "document",
+      "text_hash": "5edf9084254a4673e3a2475fab35485e057dd22106c333b9c4681c86b0a8f454",
+      "policy_version": "bit-writing-1.1.0",
+      "evaluator_version": "forge-writing-1.25.0:609a1af720eda435beeb86c315f845363577665019b3b76e7fa1141afbcced65",
+      "valid": true
+    },
+    "findings": []
+  },
+  "units": [
+    {
+      "unit_id": "method",
+      "path": "METHOD_CARD.md",
+      "review_id": "fec45e48-864c-4abc-ab42-2e2d207a97f1",
+      "status": "approved",
+      "revision_id": "b6eaa0ed-c42c-4c18-a162-16b9e00361de",
+      "sha256": "5e4daf40efe451d703be920e39af385ce12e326fe597297304f7b1a7036b23b3",
+      "finished_at": "2026-11-16T06:40:43.254Z",
+      "findings": []
+    },
+    {
+      "unit_id": "results",
+      "path": "results/SINGAPORE_PILOT.md",
+      "review_id": "3b9c6d0b-fc8b-4c41-adeb-a44661cd8d85",
+      "status": "approved",
+      "revision_id": "4dee21b7-9cac-4f7a-bfa5-4f417639843e",
+      "sha256": "9158024011d8097f81d428bd9962430c33f6e72c0b849bad6147b4ac046c9e7a",
+      "finished_at": "2026-11-16T06:35:56.862Z",
+      "findings": []
+    },
+    {
+      "unit_id": "readme",
+      "path": "README.md",
+      "review_id": "e093fa46-313d-465d-8853-8b69091c47d0",
+      "status": "approved",
+      "revision_id": "3463c137-a1a4-4641-bff2-611cceabc9f8",
+      "sha256": "fc37aa66038138bc7c82441bd0676604d7838d996eb195b689c0d30d38e7593d",
+      "finished_at": "2026-11-16T06:37:45.373Z",
+      "findings": []
+    }
+  ],
+  "review_history": [
+    {
+      "review_id": "6a5ca94c-3857-483d-a08c-d3e9bd977c4c",
+      "outcome": "changes_required",
+      "correction": "Restored explicit building-ID entity label in weighting entry."
+    },
+    {
+      "review_id": "82a94b1c-048c-4e71-8cfa-bfa0caf3b856",
+      "outcome": "changes_required",
+      "correction": "Restored point-on-surface membership/pixel method, compared metadata-byte agreement, geographic expansion prerequisites and later BIT integration decision after method review."
+    },
+    {
+      "review_id": "8c8fc243-c9e6-4497-b50e-ec4f67da7a95",
+      "outcome": "changes_required",
+      "correction": "Restored original ownership attribution to Jian Zheng in the method card; resubmitted exact unit and complete assembly."
+    }
+  ],
+  "current_disposition": {
+    "publisher_condition": "six-month SPEI <= -1.5",
+    "return_period_years": 100,
+    "quantity": "publisher-described modelled drought months",
+    "added_month_count_cutoff": null,
+    "threshold_matches_in_active_output": false,
+    "local_indicator_enabled": false,
+    "primary_exposed_buildings": null,
+    "primary_exposure": null,
+    "annual_building_impact_probability": null,
+    "source_use_limit": "Publisher discourages local/regional applications; Singapore samples are computational audit only, not a local hazard assessment or official building metric.",
+    "historical_results": "Former analyst scenarios and 100% match result withdrawn from active output; preserved in Git history and historical review receipts."
+  },
+  "computational_evidence": {
+    "tests": 22,
+    "failures": 0,
+    "path": "reviews/2026-11-16/official-only/computational_evidence.json",
+    "independently_executed_by_forge": false,
+    "source_quantiles_unchanged": true
+  },
+  "limits": {
+    "independent_scientific_validation": false,
+    "code_approval": false,
+    "official_endorsement": false,
+    "tracked_commit_approval": false,
+    "publication_authorization": false,
+    "BIT_shared_merge_authorization": false
+  }
+}

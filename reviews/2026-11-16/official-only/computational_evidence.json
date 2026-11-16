@@ -1,0 +1,43 @@
+{
+  "execution": "Codex local harness on 2026-11-16; not independently executed by Forge",
+  "tests": 22,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "case_names": [
+    "test_zero_nodata_nonfinite_and_outer_edges",
+    "test_missing_denominator_stays_null",
+    "test_negative_and_nonfinite_months_are_unknown_but_zero_is_valid",
+    "test_duplicate_identity_and_conflicts",
+    "test_point_on_surface_respects_concave_polygon",
+    "test_original_resource_establishes_months_and_retains_scale_caveat",
+    "test_wrong_quantity_severity_or_return_period_rejected[SPEI index; Index of -1.5 or lower for a return period of 100 years]",
+    "test_wrong_quantity_severity_or_return_period_rejected[number of months; Index of -3.0 or lower for a return period of 100 years]",
+    "test_wrong_quantity_severity_or_return_period_rejected[number of months; Index of -1.5 or lower for a return period of 500 years]",
+    "test_duplicate_original_resource_rejected",
+    "test_semantic_fingerprint_ignores_access_counts_and_detects_method_edits",
+    "test_publisher_mode_rejects_analyst_cutoffs[diagnostic_thresholds-value0]",
+    "test_publisher_mode_rejects_analyst_cutoffs[selected_threshold_scenario-value1]",
+    "test_publisher_mode_rejects_analyst_cutoffs[primary_threshold-None]",
+    "test_publisher_mode_rejects_analyst_cutoffs[threshold_status-scenario]",
+    "test_publisher_mode_rejects_analyst_cutoffs[primary_exposure-value4]",
+    "test_publisher_mode_disables_local_indicator_and_probability",
+    "test_publisher_mode_rejects_drifted_source_condition[unit-SPEI]",
+    "test_publisher_mode_rejects_drifted_source_condition[spei_accumulation_months-1]",
+    "test_publisher_mode_rejects_drifted_source_condition[upstream_spei_comparison->=]",
+    "test_publisher_mode_rejects_drifted_source_condition[upstream_spei_threshold--1]",
+    "test_publisher_mode_rejects_drifted_source_condition[return_period_years-50]"
+  ],
+  "junit_sha256": "568a40e16f9a0aed7ce9089335ea5938a38c7a95c10ddb8e373c451c41fd52f8",
+  "code_and_test_sha256": {
+    "scripts/acquire_inputs.py": "561841dd95a1b38818faa1bda7fb10f9e58b293d09782448e475557e578f7fb1",
+    "scripts/audit_source.py": "7a5b2bd52811e342bc7429d9bae81419cb42c523d3a52f20340bf30f2473353c",
+    "scripts/exposure.py": "11c1a72e90ed0003b3759c622ef098cd23c96581bfdf290cc06d71dbde286c8f",
+    "scripts/plot_results.py": "b5d9608e1ae8adb82817df8a293eb5e204d37ff0fbc6210bee4f62ecd6c73eda",
+    "scripts/run_pilot.py": "95bf947efd02800f33db0e55745081ada67b83e467149abd08d1a70dc36cda28",
+    "tests/test_exposure.py": "8a958124a0c38eb9daf7601ccb47a5ca92dd05cb67b083f1720ea3d6d59c72ea",
+    "tests/test_source_interpretation.py": "1610b492b3580e997a47510c1e0b503f34c6e07cabe3bcbabcf270ba2e037608"
+  },
+  "source_base_commit": "4e59108d26a08e7d227177dd75659adf56e8191a",
+  "limits": "Computational source-quantity audit only; no local indicator is produced and no scientific validation or official endorsement is established."
+}

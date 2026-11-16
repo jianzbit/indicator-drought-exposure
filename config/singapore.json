@@ -21,14 +21,6 @@
   "expected_logical_extract_sha256": "60b0e235b657cf7e117d88351297ae5bab55013ffea14bf079bfa87559086023",
   "prospective_indicator_id": "pi-d91c5cc631ef8d14b2b41bd99104c748e5227a41e14395c6d79e89b7666c3186",
   "repository": "jianzbit/indicator-drought-exposure",
-  "diagnostic_thresholds": [
-    1,
-    2,
-    3,
-    6,
-    12
-  ],
-  "threshold_status": "All month-count cutoffs, including 1 month, are unvalidated numerical scenarios. No primary building-exposure cutoff is adopted; monthly data support does not establish one.",
   "static_inputs": {
     "sgp_boundary.geojson": {
       "url": "https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/9469f09/releaseData/gbOpen/SGP/ADM0/geoBoundaries-SGP-ADM0.geojson",
@@ -63,12 +55,6 @@
     "upstream_resource_id": "6744572e-d5d1-4033-9d64-c87dc565586a"
   },
   "source_interpretation_sha256": "30d3c9845bce359fdf0a992581282a4edd689349aa4808a4a9e7ee5593f377e3",
-  "selected_threshold_scenario": {
-    "operator": ">=",
-    "minimum_modelled_months": 1.0,
-    "unit": "modelled_months",
-    "status": "sensitivity_scenario_only",
-    "selection_basis": "Analyst-selected numerical scenario, without external justification as a primary exposure cutoff."
-  },
-  "primary_threshold": null
+  "analysis_mode": "publisher_quantity_diagnostic_only",
+  "local_indicator_enabled": false
 }
