@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-11-16",
+  "service": "Forge Writing",
+  "work_session_id": "465dbb19-f65f-4dfe-ad9a-570389238d0e",
+  "writing_project_id": "90bb137d-3e82-4fa8-88e3-09c3ca04d8ed",
+  "repository": "jianzbit/indicator-drought-exposure",
+  "branch": "codex/singapore-pilot",
+  "reviewed_base_commit": "3e045aae5c574d8fac16426eb8a8598181c3f742",
+  "scope": "Exact submitted document wording and consistency with supplied evidence; no independent source-model validation or executed code review.",
+  "assembly": {
+    "review_id": "1c15bc1d-882a-4f5f-871b-1e29871f9cbc",
+    "status": "approved",
+    "finished_at": "2026-11-16T06:25:15.855Z",
+    "approval": {
+      "id": "8e066839-a117-48da-a7f2-7978ebb899f8",
+      "scope": "document",
+      "text_hash": "62f74390abe3a8cce0e0b9e84a8e385f1019a332812a86c22ce8ecd0bfcd02ff",
+      "policy_version": "bit-writing-1.1.0",
+      "evaluator_version": "forge-writing-1.25.0:609a1af720eda435beeb86c315f845363577665019b3b76e7fa1141afbcced65",
+      "valid": true
+    },
+    "findings": [],
+    "unit_revisions": [
+      {
+        "unit_id": "method",
+        "revision": 4,
+        "revision_id": "ed86e76f-cade-460b-8087-ed577c77d2ac",
+        "text_hash": "7a592e55ff64780d3d7ce3a31a6847ce919c2d16a263ff6dbade052cce28edba"
+      },
+      {
+        "unit_id": "results",
+        "revision": 3,
+        "revision_id": "ddd893ec-ea09-48e5-b061-6cb158d153e3",
+        "text_hash": "232b05e92a786d49bdcb7c9c8043a67dc9e6f4ff913830da9c8ef6f24e8b9ae5"
+      },
+      {
+        "unit_id": "readme",
+        "revision": 1,
+        "revision_id": "60bc9f45-0723-4ea5-b67d-fcda66864a94",
+        "text_hash": "8e4e5d3c99b0a077f437173ea4e4b20554745a593556ec7c6fd98756ea01ab2a"
+      }
+    ]
+  },
+  "units": [
+    {
+      "unit_id": "method",
+      "path": "METHOD_CARD.md",
+      "review_id": "c8a58a05-be40-45c1-9adc-cb39d5b982fb",
+      "revision_id": "ed86e76f-cade-460b-8087-ed577c77d2ac",
+      "sha256": "7a592e55ff64780d3d7ce3a31a6847ce919c2d16a263ff6dbade052cce28edba",
+      "status": "approved",
+      "finished_at": "2026-11-16T06:23:49.507Z",
+      "findings": []
+    },
+    {
+      "unit_id": "results",
+      "path": "results/SINGAPORE_PILOT.md",
+      "review_id": "714b5bfb-6975-4479-b2ab-65d3eacdf8d3",
+      "revision_id": "ddd893ec-ea09-48e5-b061-6cb158d153e3",
+      "sha256": "232b05e92a786d49bdcb7c9c8043a67dc9e6f4ff913830da9c8ef6f24e8b9ae5",
+      "status": "approved",
+      "finished_at": "2026-11-16T06:23:06.001Z",
+      "findings": []
+    },
+    {
+      "unit_id": "readme",
+      "path": "README.md",
+      "review_id": "c7122b0a-8331-4c6d-b837-7c232f50c80b",
+      "revision_id": "60bc9f45-0723-4ea5-b67d-fcda66864a94",
+      "sha256": "8e4e5d3c99b0a077f437173ea4e4b20554745a593556ec7c6fd98756ea01ab2a",
+      "status": "approved",
+      "finished_at": "2026-11-16T06:23:58.130Z",
+      "findings": []
+    }
+  ],
+  "review_history": [
+    {
+      "review_ids": [
+        "d1983d65-662e-4a99-9973-c4b451826344",
+        "70f61cbc-5c41-4808-82f2-e5292876307b"
+      ],
+      "stage": "Initial qualified method and results report",
+      "outcome": "approved, no blocking findings",
+      "qualification": "This was not validation of the one-month primary cutoff."
+    },
+    {
+      "review_id": "d57dbe34-9b38-4692-a782-66434dc429e7",
+      "outcome": "needs_evidence",
+      "corrections": "Supplied actual 22-test JUnit/hash evidence; restored explicit unmeasured damage/loss/water-service scope and exact provenance paths."
+    },
+    {
+      "review_id": "58b8f6a6-5d50-44c7-833b-8d8b2ca735cf",
+      "outcome": "changes_required",
+      "corrections": "Restored 14 November initial execution date and exclusions for vulnerability, regional water systems, outside-boundary exposure and future climate."
+    },
+    {
+      "review_id": "c0e64d14-4c25-4fb9-b8ff-f607d508675c",
+      "outcome": "changes_required",
+      "corrections": "Restored initial execution date in method card; separated it from 16 November schema revision/replay."
+    }
+  ],
+  "analyst_decision": {
+    "primary_indicator": "withheld_pending_threshold_and_local_applicability_evidence",
+    "primary_exposed_buildings": null,
+    "primary_exposure": null,
+    "annual_building_impact_probability": null,
+    "threshold_status": ">=1 publisher-described modelled month is an analyst-selected numerical sensitivity scenario. Monthly input support alone does not establish a primary decision threshold.",
+    "scenario_result": {
+      "mapped_classified_buildings": 232804,
+      "matched_buildings": 232804,
+      "matched_percent": 100,
+      "unknown": 0
+    },
+    "interpretation": "All selected mapped records exceed the selected numerical rule. This is not current drought area, a building-level event probability, damage rate, accuracy estimate or complete physical-stock coverage.",
+    "attribution": "Withholding the primary value was an analyst correction after initial qualified wording received no blocking Forge findings; it must not be attributed to an initial Forge rejection."
+  },
+  "limits": {
+    "independent_scientific_validation": false,
+    "code_approval": false,
+    "tracked_repository_commit_approval": false,
+    "publication_authorization": false,
+    "BIT_shared_merge_authorization": false,
+    "local_application": "Publisher discourages local/regional use. Original roughly 0.5-degree support was bilinearly resampled to the delivered grid."
+  }
+}

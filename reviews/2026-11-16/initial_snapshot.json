@@ -1,0 +1,20 @@
+{
+  "base_commit": "3e045aae5c574d8fac16426eb8a8598181c3f742",
+  "base_tree": "fec34b0baaf37de55e4f0c73ca799dcd154b7a55",
+  "focus": [
+    "Evidence for >=1 modelled-month cutoff",
+    "Interpretation of 100% threshold matches"
+  ],
+  "initial_file_sha256": {
+    "README.md": "73e00f1567e198b9d9cb12ee801909438f5dfa78722bc57e3c25693280b7f249",
+    "METHOD_CARD.md": "837f1572053cbd111646d2a50a5920f3b7f360ec2e157263e9d21431130a34ac",
+    "results/SINGAPORE_PILOT.md": "72cbff7048919f9960883140321a8ce7e96a639d9546f49d50625b44a7e1526d",
+    "sources/source_interpretation.json": "11dc900827c4e9bc6916e6dd9f823b24613d69f27366c3be474e86a259450c3f",
+    "results/singapore_results.json": "0da188223869167b9a0ca8ce3a3cdfa0b05cc3bafcf36b1914ce5364618fd2b4",
+    "config/singapore.json": "be03f58c5f388657aa1f7501dd9bda5796564307368ddb66056029d7b1ef444a"
+  },
+  "review_project_id": "90bb137d-3e82-4fa8-88e3-09c3ca04d8ed",
+  "initial_method_review_id": "d1983d65-662e-4a99-9973-c4b451826344",
+  "initial_report_review_id": "70f61cbc-5c41-4808-82f2-e5292876307b",
+  "approval_scope_limit": "Forge Writing checks submitted wording, scientific meaning and supplied evidence. It does not independently validate the hazard model, calibrate an exposure threshold, approve code or authorize BIT merge."
+}

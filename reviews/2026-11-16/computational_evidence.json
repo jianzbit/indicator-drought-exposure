@@ -1,0 +1,45 @@
+{
+  "execution": "Harness-reported pytest run on 2026-11-16; Forge did not execute these tests",
+  "tests": 22,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "case_names": [
+    "test_zero_nodata_nonfinite_and_outer_edges",
+    "test_missing_denominator_stays_null",
+    "test_invalid_thresholds_rejected[thresholds0]",
+    "test_invalid_thresholds_rejected[thresholds1]",
+    "test_invalid_thresholds_rejected[thresholds2]",
+    "test_footprint_touch_does_not_count",
+    "test_duplicate_identity_and_conflicts",
+    "test_negative_month_count_cell_remains_unknown_for_footprints",
+    "test_point_on_surface_respects_concave_polygon",
+    "test_original_resource_establishes_months_and_retains_scale_caveat",
+    "test_wrong_quantity_severity_or_return_period_rejected[SPEI index; Index of -1.5 or lower for a return period of 100 years]",
+    "test_wrong_quantity_severity_or_return_period_rejected[number of months; Index of -3.0 or lower for a return period of 100 years]",
+    "test_wrong_quantity_severity_or_return_period_rejected[number of months; Index of -1.5 or lower for a return period of 500 years]",
+    "test_duplicate_original_resource_rejected",
+    "test_month_screen_includes_cutoff_keeps_zero_and_excludes_impossible_counts",
+    "test_semantic_fingerprint_ignores_access_counts_and_detects_method_edits",
+    "test_signed_spei_or_invalid_month_cutoff_rejected[0]",
+    "test_signed_spei_or_invalid_month_cutoff_rejected[-1.5]",
+    "test_signed_spei_or_invalid_month_cutoff_rejected[nan]",
+    "test_signed_spei_or_invalid_month_cutoff_rejected[inf]",
+    "test_full_scenario_match_is_not_a_primary_exposure_or_probability",
+    "test_stricter_scenario_zero_does_not_claim_zero_primary_risk"
+  ],
+  "junit_sha256": "d7cbcab28a88437e3e99802741dca402f872656856b463b11285f6015f3e594e",
+  "code_and_test_sha256": {
+    "scripts/exposure.py": "15cc6a89b3606a7a868a6eb180945707e1f634629a95db221e5cb0ebd96e2f0c",
+    "scripts/run_pilot.py": "7c54c56a79a220333b7df6ca1cab2bfcfb796f80fb98432d552beadefb153728",
+    "scripts/audit_source.py": "7a5b2bd52811e342bc7429d9bae81419cb42c523d3a52f20340bf30f2473353c",
+    "tests/test_exposure.py": "58daa5fe4e5716108b115264a7744b26ac7bae0f86685e25181e7e718d6c1ce9",
+    "tests/test_source_interpretation.py": "7071e13b7b1554bb4884779c4d86ad84f8ad353446db52ec5fa1ebef3f45abad"
+  },
+  "source_base_commit": "3e045aae5c574d8fac16426eb8a8598181c3f742",
+  "new_guard_tests": [
+    "test_full_scenario_match_is_not_a_primary_exposure_or_probability",
+    "test_stricter_scenario_zero_does_not_claim_zero_primary_risk"
+  ],
+  "limits": "Computational regression checks do not justify the one-month cutoff or validate local hazard/impact predictions."
+}

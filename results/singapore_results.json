@@ -1,5 +1,5 @@
 {
-  "scope": "Singapore selected 2016 land boundary; conditional RP100 hazard co-location research screen",
+  "scope": "Singapore selected 2016 land boundary; numerical RP100 month-cutoff scenario diagnostics",
   "repository": "jianzbit/indicator-drought-exposure",
   "prospective_indicator_id": "pi-d91c5cc631ef8d14b2b41bd99104c748e5227a41e14395c6d79e89b7666c3186",
   "overture_release": "2026-10-21.0",
@@ -16,13 +16,16 @@
   "review_required": true,
   "scientific_validation": "not_established",
   "temporal_claim": "Current mapped Overture inventory overlaid with a historically based 100-year-return-period hazard surface; no SSP/RCP horizon is required or claimed.",
-  "primary_exposed_buildings": 232804,
-  "primary_exposure": {
+  "primary_exposed_buildings": null,
+  "primary_exposure": null,
+  "primary_indicator_status": "withheld_pending_threshold_and_local_applicability_evidence",
+  "primary_withheld_reason": "The supplied evidence does not establish a primary building-exposure month cutoff or suitability for a Singapore indicator. Numeric scenario counts remain available.",
+  "selected_threshold_scenario": {
     "minimum_modelled_months": 1.0,
     "operator": ">=",
-    "rule_status": "analyst_selected_for_private_research_review",
-    "exposed_buildings": 232804,
-    "percent_classified": 100.0,
+    "rule_status": "sensitivity_scenario_only",
+    "matched_buildings": 232804,
+    "matched_percent_classified": 100.0,
     "mapped_share_lower_percent": 100.0,
     "mapped_share_upper_percent": 100.0,
     "mapped_buildings": 232804,
@@ -30,8 +33,10 @@
     "unknown_buildings": 0,
     "unknown_reasons": {}
   },
+  "interpretation_of_100_percent": "Every classified mapped record in the selected historical boundary exceeds the selected numerical scenario cutoff. This is not a building impact probability, damage rate, independent hazard accuracy measure or complete physical-stock claim.",
+  "annual_building_impact_probability": null,
   "source_interpretation": {
-    "schema_version": 1,
+    "schema_version": 2,
     "publisher": "Institute for International Law of Peace and Armed Conflict (IFHV)",
     "authors": [
       "Daniel Weller",
@@ -65,12 +70,8 @@
       "result.caveats"
     ],
     "publisher_defined_building_impact_threshold": null,
-    "binary_screening_rule": {
-      "operator": ">=",
-      "minimum_modelled_months": 1.0,
-      "status": "analyst_selected_for_private_research_review",
-      "rationale": "Screen mapped buildings where the RP100 return-level surface reaches at least one modelled month of source-defined severe-or-worse drought. One month is an explicit minimum monthly-count criterion; it is not a source-calibrated building-damage threshold."
-    },
+    "publisher_defined_primary_building_exposure_threshold": null,
+    "threshold_evidence_status": "No source recommendation, independent calibration or decision-based evidence establishes a primary building-exposure month cutoff in the supplied evidence. Monthly input support alone does not justify >=1 month.",
     "interpretation_limits": [
       "The source month count is not the raw SPEI index, a probability, or a country risk score.",
       "The metadata does not establish consecutive months, the number of months over the next century, or a dated future climate scenario; none is assumed.",
@@ -82,7 +83,7 @@
   "source_evidence_status": "original_publisher_resource_metadata_supported",
   "application_scale_status": "Exploratory small-country overlay outside the publisher's recommended global screening scale; local/regional application is discouraged by the publisher.",
   "building_damage_or_service_disruption_estimate": null,
-  "threshold_status": "Primary: at least one publisher-described modelled severe-drought month at RP100. Month-count cutoffs are analyst-defined screening choices awaiting review, not calibrated building-impact thresholds. Sensitivity: 2, 3, 6 and 12 months.",
+  "threshold_status": "All month-count cutoffs, including 1 month, are unvalidated numerical scenarios. No primary building-exposure cutoff is adopted; monthly data support does not establish one.",
   "baseline_point_on_surface": {
     "mapped_buildings": 232804,
     "classified_buildings": 232804,
@@ -186,12 +187,12 @@
         }
       ]
     },
-    "centroid_primary_same_inventory": {
+    "centroid_selected_scenario_same_inventory": {
       "minimum_modelled_months": 1.0,
       "operator": ">=",
-      "rule_status": "analyst_selected_for_private_research_review",
-      "exposed_buildings": 232804,
-      "percent_classified": 100.0,
+      "rule_status": "sensitivity_scenario_only",
+      "matched_buildings": 232804,
+      "matched_percent_classified": 100.0,
       "mapped_share_lower_percent": 100.0,
       "mapped_share_upper_percent": 100.0,
       "mapped_buildings": 232804,

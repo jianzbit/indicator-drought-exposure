@@ -1,10 +1,10 @@
 {
-  "audited_at": "2026-11-15T01:08:39.852781+00:00",
+  "audited_at": "2026-11-16T06:16:03.319662+00:00",
   "raw_snapshot_sha256": {
     "hdx_package.json": "6ab90c7b9d41733d08ad34b348d4899d679175c7359aaf95ee5a781b413c000f",
     "worldbank_catalogue.html": "2a9f007cddc2ebf5b01d7134ff12338af7744669416b550d8014c0673626caa4"
   },
-  "interpretation_sha256": "11dc900827c4e9bc6916e6dd9f823b24613d69f27366c3be474e86a259450c3f",
+  "interpretation_sha256": "30d3c9845bce359fdf0a992581282a4edd689349aa4808a4a9e7ee5593f377e3",
   "source_evidence_status": "original_publisher_resource_metadata_supported",
   "worldbank_filename_matches_original_resource": true,
   "binary_metadata_comparison": {

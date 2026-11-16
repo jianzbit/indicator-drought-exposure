@@ -8,7 +8,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from audit_source import FILENAME, RESOURCE_ID, interpret_hdx
-from exposure import month_exposure
+from exposure import indicator_summary, month_threshold_matches
 
 
 @pytest.fixture
@@ -51,11 +51,11 @@ def test_duplicate_original_resource_rejected(metadata):
 def test_month_screen_includes_cutoff_keeps_zero_and_excludes_impossible_counts():
     values = np.array([0, .5, 1, 2, -1.5, np.nan, 99])
     reasons = np.array(["valid"] * 6 + ["outside_raster"])
-    result = month_exposure(values, reasons, 1)
-    assert result["exposed_buildings"] == 2
+    result = month_threshold_matches(values, reasons, 1)
+    assert result["matched_buildings"] == 2
     assert result["classified_buildings"] == 4
     assert result["unknown_buildings"] == 3
-    assert result["percent_classified"] == 50
+    assert result["matched_percent_classified"] == 50
     assert result["unknown_reasons"]["invalid_modelled_month_count"] == 2
     assert result["mapped_share_lower_percent"] == pytest.approx(100 * 2 / 7)
     assert result["mapped_share_upper_percent"] == pytest.approx(100 * 5 / 7)
@@ -72,4 +72,20 @@ def test_semantic_fingerprint_ignores_access_counts_and_detects_method_edits(met
 @pytest.mark.parametrize("cutoff", [0, -1.5, np.nan, np.inf])
 def test_signed_spei_or_invalid_month_cutoff_rejected(cutoff):
     with pytest.raises(ValueError):
-        month_exposure(np.array([]), np.array([]), cutoff)
+        month_threshold_matches(np.array([]), np.array([]), cutoff)
+
+
+def test_full_scenario_match_is_not_a_primary_exposure_or_probability():
+    result = indicator_summary(np.array([2.735, 2.778, 2.899]), np.array(["valid"] * 3), 1)
+    assert result["selected_threshold_scenario"]["matched_buildings"] == 3
+    assert result["selected_threshold_scenario"]["matched_percent_classified"] == 100
+    assert result["primary_exposed_buildings"] is None
+    assert result["primary_exposure"] is None
+    assert result["annual_building_impact_probability"] is None
+
+
+def test_stricter_scenario_zero_does_not_claim_zero_primary_risk():
+    result = indicator_summary(np.array([2.735, 2.899]), np.array(["valid", "valid"]), 3)
+    assert result["selected_threshold_scenario"]["matched_buildings"] == 0
+    assert result["primary_exposed_buildings"] is None
+    assert result["annual_building_impact_probability"] is None

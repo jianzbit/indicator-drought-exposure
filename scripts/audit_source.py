@@ -47,7 +47,7 @@ def interpret_hdx(payload):
                        "caveats": caveats, "dataset_date": dataset.get("dataset_date"),
                        "publisher": dataset.get("dataset_source"), "license": dataset.get("license_id")}
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "publisher": "Institute for International Law of Peace and Armed Conflict (IFHV)",
         "authors": ["Daniel Weller", "Holger Mann"],
         "dataset_citation_year": 2022,
@@ -70,11 +70,8 @@ def interpret_hdx(payload):
             "result.methodology_other", "result.caveats",
         ],
         "publisher_defined_building_impact_threshold": None,
-        "binary_screening_rule": {
-            "operator": ">=", "minimum_modelled_months": 1.0,
-            "status": "analyst_selected_for_private_research_review",
-            "rationale": "Screen mapped buildings where the RP100 return-level surface reaches at least one modelled month of source-defined severe-or-worse drought. One month is an explicit minimum monthly-count criterion; it is not a source-calibrated building-damage threshold.",
-        },
+        "publisher_defined_primary_building_exposure_threshold": None,
+        "threshold_evidence_status": "No source recommendation, independent calibration or decision-based evidence establishes a primary building-exposure month cutoff in the supplied evidence. Monthly input support alone does not justify >=1 month.",
         "interpretation_limits": [
             "The source month count is not the raw SPEI index, a probability, or a country risk score.",
             "The metadata does not establish consecutive months, the number of months over the next century, or a dated future climate scenario; none is assumed.",
@@ -123,7 +120,7 @@ def audit(fetch=False):
         "unresolved": ["No building-impact calibration or universal month-count cutoff is supplied.",
                        "Consecutive/annual month-count semantics and the upstream model implementation are not independently reconstructed."],
     })
-    print(json.dumps({"unit": interpretation["unit"], "rule": interpretation["binary_screening_rule"],
+    print(json.dumps({"unit": interpretation["unit"], "primary_threshold": interpretation["publisher_defined_primary_building_exposure_threshold"],
                       "interpretation_sha256": digest(ROOT / "sources/source_interpretation.json")}, indent=2))
 
 

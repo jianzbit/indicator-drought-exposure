@@ -1,4 +1,4 @@
-"""Render the conditional RP100 screening result and its threshold sensitivity."""
+"""Render numerical RP100 threshold scenarios with the primary indicator withheld."""
 from __future__ import annotations
 
 import json
@@ -49,25 +49,25 @@ def plot():
     cutoffs = np.linspace(0, 6, 1201)
     shares = 100 * (len(values) - np.searchsorted(sorted_values, cutoffs, side="left")) / len(values)
     right.plot(cutoffs, shares, color="#a34b13", lw=2.5)
-    selected = result["primary_exposure"]["minimum_modelled_months"]
+    selected = result["selected_threshold_scenario"]["minimum_modelled_months"]
     right.axvline(selected, color="#334155", ls="--", lw=1.3)
-    right.text(.03, .83, f"Minimum: {selected:g} month", transform=right.transAxes, color="#334155",
+    right.text(.03, .83, f"Scenario: >={selected:g} month", transform=right.transAxes, color="#334155",
                bbox={"facecolor": "white", "edgecolor": "none", "alpha": .9, "pad": 2})
     marked_cutoffs = np.array([1, 2, 3, 6])
     marked_shares = 100 * (len(values) - np.searchsorted(sorted_values, marked_cutoffs, side="left")) / len(values)
     right.scatter(marked_cutoffs, marked_shares, color="#a34b13", zorder=4)
     right.set(xlim=(0, 6.2), ylim=(-4, 108), xlabel="Minimum modelled drought months",
-              ylabel="Share of classified mapped buildings",
-              title="Exposure depends on the month-count rule")
+              ylabel="Share of classified mapped records matching cutoff",
+              title="Numerical threshold matches by scenario")
     right.yaxis.set_major_formatter(PercentFormatter())
     right.grid(axis="y", color="#cbd5e1", alpha=.7)
-    primary = result["primary_exposure"]
-    right.text(.98, .62, f"Screened buildings\n{primary['exposed_buildings']:,} ({primary['percent_classified']:.1f}%)\n"
-               f"{primary['mapped_buildings']:,} mapped\n{primary['unknown_buildings']:,} unknown", transform=right.transAxes,
-               ha="right", va="top", fontsize=12, bbox={"facecolor": "white", "edgecolor": "#e2e8f0", "pad": 9})
-    fig.suptitle("Singapore | 100-year-return-period drought exposure screen", fontsize=20, fontweight="bold", y=.97)
+    scenario = result["selected_threshold_scenario"]
+    right.text(.98, .62, f">={selected:g}-month scenario\n{scenario['matched_buildings']:,} matches ({scenario['matched_percent_classified']:.1f}%)\n"
+               f"Primary indicator withheld\n{scenario['unknown_buildings']:,} unknown", transform=right.transAxes,
+               ha="right", va="top", fontsize=11, bbox={"facecolor": "white", "edgecolor": "#e2e8f0", "pad": 9})
+    fig.suptitle("Singapore | RP100 drought threshold-scenario diagnostics", fontsize=20, fontweight="bold", y=.97)
     fig.text(.5, .89, "Overture 2026-10-21.0 | selected 2016 land boundary | six-month SPEI <= -1.5 upstream", ha="center", color="#475569")
-    fig.text(.06, .09, "Rule: at least one modelled drought month. This analyst-selected screening cutoff awaits review.", fontsize=11)
+    fig.text(.06, .09, "One month is an unvalidated scenario cutoff. Monthly input support does not establish a primary exposure threshold.", fontsize=11)
     fig.text(.06, .055, "0.5-degree inputs -> 0.0083-degree bilinear grid. The publisher discourages local/regional applications.", fontsize=10, color="#475569")
     fig.text(.06, .025, "Exploratory co-location result; building damage, water-service disruption and physical building completeness are unestablished.", fontsize=10, color="#475569")
     fig.subplots_adjust(left=.065, right=.97, bottom=.22, top=.81, wspace=.32)

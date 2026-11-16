@@ -28,7 +28,7 @@
     6,
     12
   ],
-  "threshold_status": "Primary: at least one publisher-described modelled severe-drought month at RP100. Month-count cutoffs are analyst-defined screening choices awaiting review, not calibrated building-impact thresholds. Sensitivity: 2, 3, 6 and 12 months.",
+  "threshold_status": "All month-count cutoffs, including 1 month, are unvalidated numerical scenarios. No primary building-exposure cutoff is adopted; monthly data support does not establish one.",
   "static_inputs": {
     "sgp_boundary.geojson": {
       "url": "https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/9469f09/releaseData/gbOpen/SGP/ADM0/geoBoundaries-SGP-ADM0.geojson",
@@ -62,11 +62,13 @@
     ],
     "upstream_resource_id": "6744572e-d5d1-4033-9d64-c87dc565586a"
   },
-  "primary_exposure": {
+  "source_interpretation_sha256": "30d3c9845bce359fdf0a992581282a4edd689349aa4808a4a9e7ee5593f377e3",
+  "selected_threshold_scenario": {
     "operator": ">=",
     "minimum_modelled_months": 1.0,
     "unit": "modelled_months",
-    "status": "analyst_selected_for_private_research_review"
+    "status": "sensitivity_scenario_only",
+    "selection_basis": "Analyst-selected numerical scenario, without external justification as a primary exposure cutoff."
   },
-  "source_interpretation_sha256": "11dc900827c4e9bc6916e6dd9f823b24613d69f27366c3be474e86a259450c3f"
+  "primary_threshold": null
 }

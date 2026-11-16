@@ -122,24 +122,37 @@ def valid_month_samples(values, reasons):
     return values, reasons
 
 
-def month_exposure(values, reasons, minimum_months):
-    """Apply an explicit month-count screen, retaining impossible values as unknown."""
+def month_threshold_matches(values, reasons, minimum_months):
+    """Count matches to a numerical scenario, retaining invalid values as unknown."""
     if not np.isfinite(minimum_months) or minimum_months <= 0:
-        raise ValueError("The month-count exposure cutoff must be positive and finite")
+        raise ValueError("The month-count scenario cutoff must be positive and finite")
     values, reasons = valid_month_samples(values, reasons)
     summary = summarize(values, reasons, [minimum_months])
     threshold = summary["diagnostic_thresholds"][0]
     return {
         "minimum_modelled_months": float(minimum_months), "operator": ">=",
-        "rule_status": "analyst_selected_for_private_research_review",
-        "exposed_buildings": threshold["building_count"],
-        "percent_classified": threshold["percent_classified"],
+        "rule_status": "sensitivity_scenario_only",
+        "matched_buildings": threshold["building_count"],
+        "matched_percent_classified": threshold["percent_classified"],
         "mapped_share_lower_percent": threshold["mapped_share_lower_percent"],
         "mapped_share_upper_percent": threshold["mapped_share_upper_percent"],
         "mapped_buildings": summary["mapped_buildings"],
         "classified_buildings": summary["classified_buildings"],
         "unknown_buildings": summary["unknown_buildings"],
         "unknown_reasons": summary["unknown_reasons"],
+    }
+
+
+def indicator_summary(values, reasons, minimum_months):
+    """Keep an unsupported primary indicator unavailable even if every record matches."""
+    return {
+        "primary_exposed_buildings": None,
+        "primary_exposure": None,
+        "primary_indicator_status": "withheld_pending_threshold_and_local_applicability_evidence",
+        "primary_withheld_reason": "The supplied evidence does not establish a primary building-exposure month cutoff or suitability for a Singapore indicator. Numeric scenario counts remain available.",
+        "selected_threshold_scenario": month_threshold_matches(values, reasons, minimum_months),
+        "interpretation_of_100_percent": "Every classified mapped record in the selected historical boundary exceeds the selected numerical scenario cutoff. This is not a building impact probability, damage rate, independent hazard accuracy measure or complete physical-stock claim.",
+        "annual_building_impact_probability": None,
     }
 
 
