@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f7f8f5"><meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Singapore Drought Atlas · RP100 source explorer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23a16b42' d='M20 2 38 20 20 38 2 20z'/%3E%3Cpath fill='%23f8f7f2' d='M20 9 31 20 20 31 9 20z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="vendor/maplibre-gl.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="atlas">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">◈</span><div><strong>Singapore Drought Atlas</strong><span>Buildings · Modelled drought months</span></div></div>
+    <div class="edition">RP100 / SPEI-06<span>Source exploration</span></div>
+    <nav aria-label="Map actions"><button id="home-button">Singapore</button><button id="downtown-button">Downtown</button><button id="panel-button" aria-expanded="true">Layers</button><button id="present-button" aria-pressed="false">Present</button><button id="fullscreen-button">Full screen</button><button id="save-button">Save map</button><button id="share-button">Copy view</button></nav>
+  </header>
+  <div id="map" aria-label="Interactive Singapore drought source map"></div>
+  <aside id="sidebar" aria-label="Source values, layers and feature inspector">
+    <div class="eyebrow">SINGAPORE → SOURCE CELL → BUILDING</div>
+    <h1>Explore drought<br>source values.</h1>
+    <p class="intro">Inspect the RP100 month-count surface alongside the frozen Overture building inventory.</p>
+    <section class="summary" aria-labelledby="summary-title"><div class="section-head"><h2 id="summary-title">Sampled month range</h2><span class="pill">RP100</span></div><div class="hero-number" id="summary-range">—</div><div class="secondary">Publisher-described modelled months<br>Six-month SPEI ≤ −1.5</div><div class="stats"><div><strong id="sample-count">—</strong><span>Valid building samples</span></div><div><strong id="unknown-count">—</strong><span>Unknown</span></div></div><p class="coverage-note">Mapped records in the selected 2016 land boundary. A sample count is not an exposed-building count.</p></section>
+    <div class="source-limit"><strong>Source-scale limitation</strong><p>The publisher discourages local or regional applications. This map is a computational inspection, not a Singapore hazard assessment.</p><span>~0.5° source support → ~0.0083° bilinear delivery</span></div>
+    <label class="field">Neighbourhood shortcut<select id="place-select"><option value="">Choose a neighbourhood</option><option value="downtown">Downtown / Marina Bay</option><option value="jurong">Jurong East</option><option value="tampines">Tampines</option><option value="woodlands">Woodlands</option></select></label>
+    <details class="layers" open><summary>Map layers</summary><div class="layer-list">
+      <label><input type="checkbox" id="layer-boundary" checked><span>Selected land boundary<small>geoBoundaries · represents 2016</small></span></label>
+      <label><input type="checkbox" id="layer-hazard" checked><span>RP100 drought month surface<small>Delivered cells · land display clip</small></span></label>
+      <label><input type="checkbox" id="layer-grid"><span>Delivered pixel outlines<small>~0.0083° · resampled, not native support</small></span></label>
+      <label><input type="checkbox" id="layer-points" checked><span>Original building sample points<small>All retained records · point on surface</small></span></label>
+      <label><input type="checkbox" id="layer-buildings" checked><span>Original building footprints<small id="footprint-status">Zoom to level 14 · loaded on demand</small></span></label>
+      <label><input type="checkbox" id="layer-basemap" checked><span>Street basemap<small>OpenFreeMap / OpenStreetMap · internet</small></span></label>
+    </div></details>
+    <label class="field opacity">Drought surface opacity <output id="opacity-value">55%</output><input id="opacity" type="range" min="0" max="90" value="55" aria-label="Drought surface opacity"></label>
+    <section class="inspector" aria-label="Selected feature"><div class="section-head"><h2 id="inspector-title">Select a feature</h2><button id="clear-selection" class="quiet" hidden>Clear</button></div><div id="inspector-body" class="secondary">Click a building point or delivered source cell. Zoom in to inspect complete building footprints.</div><button id="export-record" hidden>Download selected record ↓</button></section>
+    <div class="sidebar-foot"><button id="methods-button">Methods &amp; sources ↗</button><a href="assets/metadata.json" download="singapore-drought-map-metadata.json">Download map metadata ↓</a><a href="https://github.com/jianzbit/indicator-drought-exposure/tree/codex/singapore-pilot" target="_blank" rel="noopener">Personal GitHub repo ↗</a><span>Historical source model · no exposure classification</span></div>
+  </aside>
+  <div class="map-heading"><span class="eyebrow">SGP / IFHV · WORLD BANK DATA CATALOG</span><h2>Singapore · Drought source explorer</h2><span class="model-badge">100-year return period · modelled months with SPEI-06 ≤ −1.5</span></div>
+  <div id="load-status" class="load-status" role="status">Loading verified local source values…</div>
+  <section class="legend" aria-label="Continuous month-value legend"><div class="legend-title">RP100 modelled drought months</div><div class="gradient"></div><div class="legend-labels"><span id="legend-min">—</span><span id="legend-mid">—</span><span id="legend-max">—</span></div><p>Continuous display scale · no exposure cutoff<br>Colour differences inherit source modelling and resampling.</p><span class="unknown-key"><i></i> Grey = unknown source value</span></section>
+  <footer><span id="viewport-status">Frozen Overture release · 2026-10-21.0</span><span id="coordinates">—</span></footer>
+  <div id="toast" role="status" hidden></div>
+  <dialog id="methods-dialog" aria-labelledby="methods-title"><div class="dialog-head"><h2 id="methods-title">Methods &amp; sources</h2><button id="close-methods">Close</button></div><div class="method-content">
+    <p><strong>The publisher's quantity.</strong> The selected IFHV / World Bank resource describes a modelled number of months with six-month SPEI ≤ −1.5 at a 100-year return period. Historical inputs cover January 1902–December 2018; the resource is dated 30 September 2019. Authors: Weller and Mann (2022). RP100 is not a future 100-year horizon, and this map is not a dated future climate projection. Consecutive-month and annual-total interpretations are not established.</p>
+    <p><strong>No added exposure rule.</strong> The inspected source metadata supplies no building-exposure month threshold. This viewer introduces none. It reports no exposed-building count, exposure percentage, event probability, damage or water-service disruption. A valid raster sample does not establish that a building is affected.</p>
+    <p><strong>Application scale.</strong> The original publisher discourages local/regional applications and recommends global screening. Approximately 0.5° input support was bilinearly resampled to an approximately 0.0083° delivery grid. This Singapore map is a computational source inspection outside the recommended assessment scale. Fine pixels and displayed decimals do not establish building-level hazard accuracy. No independent source-model or local scientific validation is claimed.</p>
+    <p><strong>Frozen building frame.</strong> Overture 2026-10-21.0; 232,804 retained records inside selected geoBoundaries SGP-ADM0-21272760, representing 2016 land boundaries. The analyst-chosen point on surface of each full polygon determines both membership and the containing delivered pixel. These procedures are not an official building metric. The inventory and historical boundary do not establish completeness for current physical building stock. Vulnerability, regional water-system dependencies, outside-boundary exposure, unrecorded buildings and future climate change are excluded.</p>
+    <p><strong>Data fidelity.</strong> Every displayed building point retains its original audited ID, full-precision coordinates, month value, row and column. All 232,804 map samples are checked against the frozen assignments. Zero remains valid; negative, nonfinite and masked values are unknown. All selected samples are valid in this run. Footprints are complete retained polygons, loaded by viewport with no sampling; an overly large request asks you to zoom in. Their colour refers to the representative point's sample, not an area-weighted footprint estimate.</p>
+    <p><strong>Display choices.</strong> Colour is a continuous interpolation across the displayed land-cell value range, not official risk classes or a drought-impact threshold. Cell polygons are intersected with the selected boundary for display; values are unchanged, with no additional numerical interpolation. Selecting a cell outlines its complete delivered pixel. The delivered grid is not the original approximately 0.5° support. Basemap geometry and labels are contextual OpenStreetMap data, not the calculation inventory.</p>
+    <p><strong>Provenance and limits.</strong> Window SHA-256: <code>a5953d592735cc9cee2d07c24631a297b35ba67a9863d9932e79b6019d000142</code>. Logical Overture extract: <code>60b0e235b657cf7e117d88351297ae5bab55013ffea14bf079bfa87559086023</code>. No full-global-file checksum or upstream-model reconstruction is claimed. The initial pilot ran 14 November 2026; the publisher-quantity-only revision is dated 16 November 2026. Existing Forge receipts cover their exact recorded documents and supplied evidence, not this interface, scientific validity or code approval. This remains a local personal-repository artifact; no BIT shared merge or publication is claimed.</p>
+    <ul><li><a href="https://datacatalog.worldbank.org/search/dataset/0067121/global-drought-hazard-based-on-spei" target="_blank" rel="noopener">World Bank · Global Drought Hazard based on SPEI</a></li><li><a href="https://data.humdata.org/dataset/global-drought-hazard" target="_blank" rel="noopener">IFHV / HDX · original resource and application caveats</a></li><li><a href="https://docs.overturemaps.org/attribution/" target="_blank" rel="noopener">Overture attribution and source lineage</a></li><li>Source attribution: IFHV / World Bank CC BY; applicable Overture ODbL/source-lineage terms; geoBoundaries ODbL. Map engine: MapLibre GL JS 6.18.0, BSD-3-Clause. Basemap: OpenFreeMap, OpenMapTiles and OpenStreetMap. Attribution travels with the exported map.</li></ul>
+  </div></dialog>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

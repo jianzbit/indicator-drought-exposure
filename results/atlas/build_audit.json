@@ -1,0 +1,29 @@
+{
+  "status": "prepared",
+  "mapped_buildings": 232804,
+  "all_values_match_audited_assignments": true,
+  "all_ids_match_audited_assignments": true,
+  "point_record_bytes": 48,
+  "displayed_delivered_cells": 1088,
+  "assets": {
+    "points.bin": {
+      "sha256": "2e48643457295ac9860dd74fcd6b05df869a5b5866e7bcbba4c4b7e25aa850df",
+      "bytes": 11174592
+    },
+    "cells.geojson": {
+      "sha256": "c4f803ce3672c90c1964edad8ad4012967c73f9219164aa3bf4fba204f74e4c4",
+      "bytes": 752624
+    },
+    "boundary.geojson": {
+      "sha256": "0612dfe978a3f80ad66201fe9e08027d4380fa185b9de64c3c8cca4780952748",
+      "bytes": 276439
+    }
+  },
+  "primary_exposure": null,
+  "local_indicator_enabled": false,
+  "source_result_sha256": "065432668b6781caf065c200e80ce5789efc0f67a0ae5ba2fdf34faed72cdbd6",
+  "source_config_sha256": "1cdcc6e6b498deb3e1d8c86d4c34fae772da6df9fb3fdef41f2585b685c4a3a9",
+  "preparation_code_sha256": "853c30a67dae034a20c3aa5eda57b3ea57e1a0e8772e0c2793b68cb6e4a95e2d",
+  "point_format": "little endian: UUID16, lon float64, lat float64, modelled months float64, original row int32, original col int32",
+  "display_note": "Continuous colours only; no month-count exposure cutoff. Delivered cells are clipped to the selected land boundary for display, without changing source values. Singapore view is a computational diagnostic, not a local hazard assessment."
+}

@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-16",
+  "status": "local_map_verified",
+  "tests": {
+    "passed": 34,
+    "failed": 0,
+    "execution": "Codex local harness; not independently executed by Forge"
+  },
+  "browser_checks": [
+    "Singapore overview displays official RP100 modelled months, source caveat and inventory counts",
+    "Downtown shortcut loads 2441 complete viewport-intersecting building polygons",
+    "Building click retains original ID, exact sampled value, coordinates and raster row/column",
+    "Delivered-cell click reports value and full cell box without defining an affected area",
+    "Layer switches and opacity update the view hash",
+    "Selected-record JSON download succeeds",
+    "Map PNG export with continuous legend, caveat and attribution succeeds",
+    "Methods/source dialog opens and closes",
+    "Cached local service responds to health and metadata after the on-demand-file workaround"
+  ],
+  "scientific_scope": {
+    "local_indicator_enabled": false,
+    "primary_exposure": null,
+    "added_month_cutoff": null,
+    "new_scientific_validation": false,
+    "new_forge_interface_approval": false,
+    "BIT_shared_merge": false
+  },
+  "source_hashes": {
+    "scripts/prepare_atlas.py": "853c30a67dae034a20c3aa5eda57b3ea57e1a0e8772e0c2793b68cb6e4a95e2d",
+    "scripts/serve_atlas.py": "aa1908e0e7a791bc9c572e979fb7783a8dac4cc4f5b26241e5550130754596ed",
+    "tests/test_atlas.py": "66b143e738871f3bfb9cecb220c7a1eb336772a208214ce6df3c25a28ee00370",
+    "atlas/src/app.js": "75d40ee49302b7d47489170c2624a41162d814cfee27ba361830a91f70675efd",
+    "atlas/src/basemap.json": "3daf5b1b7ab74f7162157cbe29fbc1c0c5a943b307ecce25a440d42b4981318e",
+    "atlas/src/index.html": "3e1fcb317f53dd911340362a4d17fa5f39e2dd032683820532d7141b2e662b72",
+    "atlas/src/style.css": "0644757af0260ec7997e982280eb043f57c31529d8e9fd619d6936fc6b1fd396"
+  },
+  "build_audit_sha256": "8088201a5c011b356b08d093f3a73af2d5bb89da2a7eaa4b108b23dcbfe701ca",
+  "limits": [
+    "Contextual street basemap requires internet",
+    "Browser checks performed at the available desktop viewport; responsive CSS provided, no separate mobile browser run",
+    "Former root-document Forge approvals apply only to their recorded exact text; no UI or code approval claimed"
+  ]
+}

@@ -1,0 +1,24 @@
+MapLibre GL JS 6.18.0
+Copyright MapLibre contributors. BSD-3-Clause.
+Full licence: vendor/MAPLIBRE-LICENSE.txt
+Vendored distribution hashes: vendor/manifest.json
+Upstream: https://github.com/maplibre/maplibre-gl-js
+
+Basemap context
+OpenFreeMap / OpenMapTiles; © OpenStreetMap contributors.
+https://openfreemap.org/ | https://openmaptiles.org/ | https://www.openstreetmap.org/copyright
+The light basemap styling is reused from the user's local Building Landslide Atlas;
+the OpenStreetMap building layer is removed to distinguish Overture inventory polygons.
+External basemap tiles/glyphs/sprites require internet. Attribution is shown in the map and PNG export.
+
+Research data
+IFHV: Weller, Daniel & Mann, Holger (2022), Global Drought Hazard.
+World Bank catalogue republishes the RP100 SPEI06 <= -1.5 resource, CC BY 4.0.
+https://datacatalog.worldbank.org/search/dataset/0067121/global-drought-hazard-based-on-spei
+https://data.humdata.org/dataset/global-drought-hazard
+Publisher discourages local/regional use. The map is a computational source inspection only.
+
+Overture Maps 2026-10-21.0: applicable ODbL/source dataset terms and feature lineage.
+https://docs.overturemaps.org/attribution/
+geoBoundaries gbOpen selected 2016 Singapore land boundary, ODbL 1.0.
+Preserve source attribution, record-level lineage and applicable licences with reuse.
